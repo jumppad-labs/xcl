@@ -199,3 +199,17 @@ func TestHCLogAdapterPassesOnEndOfStdioStreamAboveDebug(t *testing.T) {
 		"component": "go-plugin",
 	}, recorded[0].Meta)
 }
+
+func TestHCLogAdapterGetLevelIsDebugByDefault(t *testing.T) {
+	l, _ := newRecordedHCLogAdapter()
+
+	require.Equal(t, hclog.Debug, l.GetLevel())
+}
+
+func TestHCLogAdapterGetLevelReturnsTheLevelSet(t *testing.T) {
+	l, _ := newRecordedHCLogAdapter()
+
+	l.SetLevel(hclog.Warn)
+
+	require.Equal(t, hclog.Warn, l.GetLevel())
+}

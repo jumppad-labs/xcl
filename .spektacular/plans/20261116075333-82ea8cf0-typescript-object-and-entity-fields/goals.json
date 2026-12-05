@@ -1,0 +1,1568 @@
+{
+  "plan": "20261116075333-82ea8cf0-typescript-object-and-entity-fields",
+  "items": [
+    {
+      "item": "7e64ab9d-55c5-43ab-950a-f1a06da5bfa0",
+      "title": "Describe object values in the TypeScript schema",
+      "checks": [
+        {
+          "at": "2026-11-17T10:17:27Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "7e64ab9d-55c5-43ab-950a-f1a06da5bfa0",
+            "title": "Describe object values in the TypeScript schema",
+            "criteria": [
+              "Registering a class with an object, a list-of-object and a map-of-object attribute produces the schema Go would send for the same types: object attributes with no block kind, each field inside keeping its required/optional/default/sensitive/computed meaning.",
+              "A class whose fields include an object holding another object describes both levels.",
+              "A sensitive object, a class that contains itself, an initializer that is not an instance of the class, and a class thunk used as a function parameter are each refused at registration with an error naming the class and field.",
+              "The decorator suite records the new forms identically under standard and legacy decorators.",
+              "Every existing schema and decorator test passes unchanged."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/decorators.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/schema.ts"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/schema/generate_v1.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/decorators/entities.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/decorators/fields.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/unit/schema.test.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript/src/schema.ts attributeDocument (line 140) and shapeOf/objectType (lines 305-344) emit {object: fields} with no kind, matching xcl/internal/schema/generate_v1.go valueType struct case (lines 409-432, {\"object\": fields}) and list/map recursion (lines 389-405). Tests in test/unit/schema.test.ts (lines ~3000-3500 of the worktree file, starting at the diff hunk at 2754) assert the exact document for object, [object] and {map: object}, and for an object holding required, defaulted, optional, sensitive, computed, list and map fields (test 'an object's class holds every field form'). Field-level meaning matches the existing top-level attribute convention (initialized =\u003e optional + default, ?-field =\u003e optional + nullable, computed =\u003e computed + nullable)."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "test/unit/schema.test.ts test 'an object holding an object describes both levels' asserts health -\u003e {object:[interval..., probe -\u003e {object:[path]}]}; test/decorators/entities.ts Route class (@Attribute(() =\u003e Endpoint) endpoint) backs the decorator-level record. schema.ts objectType recurses via fieldDocuments(element, ..., nested)."
+            },
+            {
+              "criterion": 3,
+              "verdict": "not_met",
+              "evidence": "Sensitive object: schema.ts:164-165 refuses with 'field Broken.endpoint: a sensitive value of this type ...' (names class and field; test 'a sensitive object is refused'). Self-containing class: schema.ts:227-228 'field Node.next: Node contains itself' (names class and field; tests for direct, list, map, block cases). Initializer not an instance: schema.ts:359 via assertAgrees 'field Broken.defaultEndpoint: its initializer disagrees with its decorator' (test 'an object attribute initialized with an instance of another class is refused'). Class thunk as a function parameter: schema.ts:297 functionType throws '${where}: this type cannot cross to configuration', where is 'function describe' (test 'a class thunk as a function's parameter type is refused at registration', fields.test/schema.test.ts ~line 3920). This error names the function only, not the class (Endpoint) and there is no field; so this refusal does not name 'the class and field' as the criterion requires. The fix would be to name the class in the function refusal (e.g. 'function describe: Endpoint cannot cross to configuration...')."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "test/decorators/fields.test.ts adds 'Endpoint...', 'Route...', 'every class-valued type a field can have is recorded as written' and 'a class thunk is recorded as the function itself' tests inside the single describe block that runs under compileMode ('standard' or 'legacy' from import.meta.url), and test/decorators/entities.ts declares Endpoint, Route, ObjectHolder, ObjectDeclaredLater. Both decorator builds compile the same files per the verify summary; the recording is the same expectation in both modes. Static reading only: I did not run the build."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "No existing test body or expectation is altered in the diff for test/unit/schema.test.ts (only the import line gains Func, and new tests are appended after line 2754 of the diff). The existing refusal 'a class given as an attribute's type is refused' (schema.test.ts ~line 3503) uses Date and still expects 'this type has no configuration form', which NO_FORM preserves because Date has a prototype. In test/decorators/fields.test.ts the only change to existing code is the withBlocksResolved helper, extended to resolve class thunks; it returns identical output for the existing fields, so existing expectations are unchanged. Verify summary reports 1112 pass, 0 fail (not re-run by me)."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T10:19:10Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "7e64ab9d-55c5-43ab-950a-f1a06da5bfa0",
+            "title": "Describe object values in the TypeScript schema",
+            "criteria": [
+              "Registering a class with an object, a list-of-object and a map-of-object attribute produces the schema Go would send for the same types: object attributes with no block kind, each field inside keeping its required/optional/default/sensitive/computed meaning.",
+              "A class whose fields include an object holding another object describes both levels.",
+              "A sensitive object, a class that contains itself, an initializer that is not an instance of the class, and a class thunk used as a function parameter are each refused at registration with an error naming the class and field.",
+              "The decorator suite records the new forms identically under standard and legacy decorators.",
+              "Every existing schema and decorator test passes unchanged."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/decorators.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/schema.ts"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/schema/generate_v1.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/decorators/entities.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/decorators/fields.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/unit/schema.test.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript src/schema.ts objectType() returns { object: fieldDocuments(...) } with no block kind, and attributeDocument/computedDocument route class thunks through shapeOf. Test test/unit/schema.test.ts 'an object attribute is an object of its class's fields, with no block kind', 'a list of objects ...' and 'a map of objects ...' assert the exact schema. Field-level meaning is covered by 'an object's class holds every field form, each keeping its meaning' (required, default false, optional path nullable, sensitive token, computed address, list and map of string). Go parity: xcl internal/schema/generate_v1.go valueType struct case (lines 409-432) emits {\"object\": fields} for a plain struct, which the TS output matches. The xcl diff is empty, which is consistent because the Go side already supports this."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "test/unit/schema.test.ts 'an object holding an object describes both levels' (Health with Probe inside an object attribute) expects {object:[{name:\"interval\"...},{name:\"probe\",type:{object:[{name:\"path\",type:\"string\"}]}}]}. test/decorators/entities.ts Route (Route holding Endpoint) is also checked in fields.test.ts 'Route, an object value's class holding an object value, records the class thunk'."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "Sensitive object: schema.ts sensitiveDocument throws via canBeSensitive; test 'a sensitive object is refused' expects \"field Broken.endpoint: a sensitive value of this type cannot be held by the engine; ...\". Self-containing: classOf() in schema.ts throws \"field ${where}: ${nameOf(element)} contains itself...\"; tests 'an object's class holding itself is refused' (Node.next), the list and map variants, and the entity and block variants all name class and field, e.g. \"field Node.next: Node contains itself, which configuration cannot write\". Initializer not an instance: assertAgrees uses value instanceof spec(); test 'an object attribute initialized with an instance of another class is refused' expects \"field Broken.defaultEndpoint: its initializer disagrees with its decorator\". The message names the field and the declaring class, not the object's class, which is a looser reading of 'naming the class and field'. Class thunk as a function parameter: signatureOf/functionType throws \"function describe, parameter arg0: the class Endpoint cannot cross to configuration; ...\", tested in 'a class thunk as a function's parameter type is refused at registration', which names the class and the parameter slot (a function parameter has no field name)."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "test/decorators/fields.test.ts is a single file compiled under both tsconfig.decorators-standard.json and tsconfig.decorators-legacy.json; compileMode is read from import.meta.url. The new tests (Endpoint, Route, ObjectHolder, class-thunk-not-class checks) assert the same field tables in both modes. The verify summary reports the decorator builds and runs passing (1113/1113, exit 0). I could not re-run the commands; this verdict relies on the test structure and the reported result."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "In the staged diff, existing test bodies in test/unit/schema.test.ts and test/decorators/fields.test.ts are untouched; changes are additions plus an import line in each file. The helper withBlocksResolved in fields.test.ts was generalized to also resolve class thunks inside types, while keeping the block behaviour the same. The verify summary reports 1113 pass, 0 fail. Note: I could not confirm the pre-change test count from the files alone."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 2,
+      "state": "accepted"
+    },
+    {
+      "item": "c44e3443-a072-4229-a45e-128084eaee98",
+      "title": "Read and write object values in TypeScript",
+      "checks": [
+        {
+          "at": "2026-11-17T10:22:56Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "c44e3443-a072-4229-a45e-128084eaee98",
+            "title": "Read and write object values in TypeScript",
+            "criteria": [
+              "Entity JSON holding an object, a list of objects and a map of objects hydrates to instances of the declared class, in order and keyed as written.",
+              "An optional field with no default that the JSON leaves out stays unset on the instance; a defaulted one keeps its default.",
+              "A sensitive field inside an object hydrates to a `Sensitive`, redacted when the engine masked it.",
+              "Writing a hydrated entity back returns the engine's JSON unchanged for untouched values and the changed value for a field changed inside an object.",
+              "A hand-built entity holding objects is written as plain JSON of their fields."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/unit/hydrate.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/unit/record.test.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "src/hydrate.ts:275-277 routes attribute and computed fields with a class-valued type to hydrateTyped (lines 300-311), which walks lists in order (line 302) and maps keyed by their JSON keys (line 305), building class instances. test/unit/hydrate.test.ts:340-358 checks an object, a list in order and a map keyed as written (lines 351-358), each as an instance of Endpoint."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "hydrateInto (src/hydrate.ts:241-244) assigns only keys present in the JSON, so a left-out field keeps the class initializer. test/unit/hydrate.test.ts:306-310 checks a left-out defaulted field keeps tls=false; lines 312-316 check a left-out optional field stays undefined; lines 318-322 check null is also unset."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "hydrateInto sends a sensitive-kind field through sensitiveOf (src/hydrate.ts:267-268, 317-319), which yields Sensitive.redacted() for the marker or envelope. test/unit/hydrate.test.ts:389-394 checks a masked token inside an object is redacted, and lines 396-402 check a real value is held as a Sensitive. The Endpoint class declares token as @Sensitive (test/unit/hydrate.test.ts:270)."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "recordInto (src/hydrate.ts:423-426) writes the engine's JSON for any field still equal to its hydrated value, so untouched values come back as the engine wrote them. test/unit/record.test.ts:313-325 checks an unchanged looked-up entity holding objects, including an unknown key and the marker; lines 327-335 check that a field changed inside an object (port 80 to 81) is written as the new value while untouched fields keep the engine's values; lines 337-344 and 346-356 cover a nested object and a list element changed."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "A hand-built instance has no source, so recordInto (src/hydrate.ts:435-438) writes every non-null field through recordTyped, which records object instances as their fields (src/hydrate.ts:479-480). test/unit/record.test.ts:376-397 asserts the exact plain JSON for a hand-built entity holding an object, a list, a map and a nested object, and lines 408-418 check the serialised bytes."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "40eaa9fb-c72a-4dcc-93e5-3d95faf34023",
+      "title": "Prove object values end to end in TypeScript",
+      "checks": [
+        {
+          "at": "2026-11-17T10:41:28Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "40eaa9fb-c72a-4dcc-93e5-3d95faf34023",
+            "title": "Prove object values end to end in TypeScript",
+            "criteria": [
+              "`default_endpoint = { port = 80, tls = true }` gives an instance with both values, `{ port = 80 }` gives `tls` its default, and a left-out optional field with no default is unset.",
+              "`{ tls = true }` is reported naming `port` at the attribute's position, at the stage and with the text Go reports.",
+              "A nested `default_endpoint { ... }` block is refused with Go's message.",
+              "An object's sensitive value is masked in events and state, its computed value is filled by the provider and absent from configuration, and its nested object is an instance of its class.",
+              "Lists and maps of objects decode in order and by key, and an element missing a required field is reported naming it.",
+              "The same values come back after apply, after a load in a new process and from an event's entity data.",
+              "Encoding with each of the four options, printing, the pretty log and a diff after changing one field inside an object give the expected configuration text.",
+              "The website's \"Object values\" and assembled `App` examples, written in TypeScript, register, apply and read back."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/object-values.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/encoding.test.ts"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/xcl/hclsyntax/structure.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/helpers/plugins.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/entities.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/state.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/events.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/print.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/prettylog.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "gotchas/timing-tests-need-a-baseline.md"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "default_endpoint.port"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "defaultEndpoint.port"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/website-examples.test.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "test/integration/object-values.test.ts:122-169 applies { port = 80, tls = true } and { port = 80 } and asserts tls is 80/true and false (default), and path is undefined (optional, no default). Unit coverage in test/unit/hydrate.test.ts (\"an object's left-out defaulted field keeps its default\", \"...optional field with no default is unset\"). Real engine run not performed by me."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "test/integration/object-values.test.ts:189-210 asserts, at the apply stage, one problem at line 3 column 22 (the value's position), summary \"Unsuitable value type\", detail 'Attribute \"default_endpoint\": Unsuitable value: attribute \"port\" is required'. The wording matches the Go producers: internal/xcl/gohcl/decode.go:510-511 (\"Unsuitable value type\" / \"Unsuitable value: %s\") and internal/cty/convert/mismatch_msg.go:124 (\"attribute %q is required\"). The validate-stage non-report is at lines 212-223. Not executed."
+            },
+            {
+              "criterion": 3,
+              "verdict": "not_met",
+              "evidence": "test/integration/object-values.test.ts:227-250 expects detail 'Blocks of type \"default_endpoint\" are not expected here.' with no suffix. But internal/xcl/hclsyntax/structure.go:95-113 appends ' Did you mean to define argument \"\u003cname\u003e\"? If so, use the equals sign to assign it a value.' when no block type is suggested and the body schema has an attribute of that name. The object attribute is sent to Go as an attribute (test/unit/schema.test.ts object-attribute cases), so the Go text should carry that suffix, and the expected text in the test appears not to match what Go prints. Not run, so this is from reading the code; the test would need the suffix or the schema would need to be shown to omit the attribute."
+            },
+            {
+              "criterion": 4,
+              "verdict": "not_met",
+              "evidence": "Met in part: sensitive masking in event data (object-values.test.ts:265-286, regex on xcl_masked/(sensitive)) and in state with a state mask (288-303); nested object instance (305-313); computed value unset after apply (317-323) and refused when set in configuration (325-345, Go text 'computed fields are set by the provider and cannot be configured'). Not shown: a computed object value filled by a provider. The file says a TypeScript type has no provider so nothing fills the field in (line 315-316), and no test exercises provider-filled values, only encoding of a record carrying one (369-394)."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "object-values.test.ts:413-439 decodes a list in order (8080 then 8443) and a map by key (http, https), each an Endpoint instance. Lines 441-461 and 463-483 assert an element missing a required field is reported naming it (\"element 1: attribute \\\"port\\\" is required\" and 'element \"https\": attribute \"port\" is required') at apply stage. Also test/unit/hydrate.test.ts list/map cases."
+            },
+            {
+              "criterion": 6,
+              "verdict": "met",
+              "evidence": "After apply: object-values.test.ts:487-507 (config.find, deepEqual on spread objects). From an event's entity data: 509-545 (successOf(...).entity(App)). New process: 591-631 runs SCENARIO_APP in a separate process after apply, loads with config.load() and checks values, class instances, and the sensitive value as (sensitive). Not executed."
+            },
+            {
+              "criterion": 7,
+              "verdict": "not_met",
+              "evidence": "Encoding with the four options: object-values.test.ts:719-760 (none, includeComputed, includeEmpty, revealSensitive, showReferences, all four). Printing: 831-839. Pretty log: 841-882. These are covered, but the diff test at 884-897 changes a field inside the object and asserts only that diff.resource(\"app.web\") is undefined and the text is 'Diff: no changes, 0 unchanged.' That is not configuration text, and nothing shows the expected diff output for a changed object field. Go's renderer does print the 'Diff: no changes' line (xcl/diff/render.go:228), but the test never checks configuration output for a changed object field in a diff."
+            },
+            {
+              "criterion": 8,
+              "verdict": "met",
+              "evidence": "Untracked file test/integration/website-examples.test.ts:53-66 registers the TypeScript 'Object values' example (default_endpoint = { port = 80, tls = true }), applies and reads back port, tls and instance class. Lines 154-276 cover the assembled App example: attributes, nested block, list of blocks, named blocks, object value, redacted token via env(\"WEB_TOKEN\"), unset computed endpoint, and the encoded output. I did not compare against the xcl.dev page text, which is not in this repo."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T10:44:55Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "40eaa9fb-c72a-4dcc-93e5-3d95faf34023",
+            "title": "Prove object values end to end in TypeScript",
+            "criteria": [
+              "`default_endpoint = { port = 80, tls = true }` gives an instance with both values, `{ port = 80 }` gives `tls` its default, and a left-out optional field with no default is unset.",
+              "`{ tls = true }` is reported naming `port` at the attribute's position, at the stage and with the text Go reports.",
+              "A nested `default_endpoint { ... }` block is refused with Go's message.",
+              "An object's sensitive value is masked in events and state, its computed value is filled by the provider and absent from configuration, and its nested object is an instance of its class.",
+              "Lists and maps of objects decode in order and by key, and an element missing a required field is reported naming it.",
+              "The same values come back after apply, after a load in a new process and from an event's entity data.",
+              "Encoding with each of the four options, printing, the pretty log and a diff after changing one field inside an object give the expected configuration text.",
+              "The website's \"Object values\" and assembled `App` examples, written in TypeScript, register, apply and read back."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/object-values.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/encoding.test.ts"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/xcl/hclsyntax/structure.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/helpers/plugins.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/entities.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/state.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/events.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/print.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/prettylog.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "gotchas/timing-tests-need-a-baseline.md"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "default_endpoint.port"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "defaultEndpoint.port"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/website-examples.test.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "src/hydrate.ts hydrateTyped (diff hunk at 'case attribute/computed', lines ~86-88 and 111-122) builds an instance of the class from the JSON object. test/integration/object-values.test.ts:122-169 covers both values set, {port = 80} giving tls its default false, and an optional path with no default being undefined. Tests were not run by me; the evidence is the code and the tests that assert it."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "test/integration/object-values.test.ts:189-210 applies 'default_endpoint = { tls = true }' and expects one problem at line 3, column 22 (the value's start), summary 'Unsuitable value type', detail 'Attribute \"default_endpoint\": Unsuitable value: attribute \"port\" is required'. Go's text is at xcl/internal/xcl/gohcl/decode.go:508-514 (Subject expr.StartRange, 'Unsuitable value: %s') and xcl/internal/cty/convert/mismatch_msg.go:124 ('attribute %q is required'); the attribute-name prefix is at decode.go:567 nameAttributeInDiagnostics. The stage (apply, not validate) matches the note that Go's validate does not decode values (test at lines 212-223)."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "test/integration/object-values.test.ts:236-259 validates a nested 'default_endpoint { port = 80 }' block and expects 'Unsupported block type' with detail 'Blocks of type \"default_endpoint\" are not expected here.' at line 3, column 3. Go's message is at xcl/internal/xcl/hclsyntax/structure.go:115-119; the suggestion suffix is omitted for this case, as the test comment explains, and it matches the Go parity fixture text in bindings/libxcl/cmd/parity/main_test.go as cited there."
+            },
+            {
+              "criterion": 4,
+              "verdict": "impossible",
+              "evidence": "The masking, nested-instance and computed-absent parts are covered: sensitive masking in events and state at object-values.test.ts:274-312 and nested instance at 314-322; computed unset at 331-337. But the criterion requires the computed value to be 'filled by the provider', and the xcl-typescript package has no provider API: grep for 'provider' in xcl-typescript/src finds only doc comments (events.ts:15,17, prettylog.ts:81, decorators.ts:153) and no registration or lifecycle hook. Go's engine also skips provider lookup for registered types (xcl/internal/parser/lifecycle.go:126 and 297-299 handledWithoutProvider; registered_types_test.go:666-673 asserts no provider lookup), so no provider can fill a TypeScript computed field. The criterion cannot be met as written."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "src/hydrate.ts hydrateTyped walks lists in order and maps by key (diff hunk lines 111-122). object-values.test.ts:427-453 checks list order and map keys with each element an Endpoint instance. object-values.test.ts:455-497 checks an element missing 'port' is reported with 'element 1: attribute \"port\" is required' and 'element \"https\": ...' with line and column."
+            },
+            {
+              "criterion": 6,
+              "verdict": "met",
+              "evidence": "object-values.test.ts:501-521 reads back after apply; 605-645 runs a load in a new process via runScenario and asserts the same values; 523-559 reads the values from an event's entity data via successOf(...).entity(App). Tests not run by me; evidence is the test code."
+            },
+            {
+              "criterion": 7,
+              "verdict": "met",
+              "evidence": "object-values.test.ts:649-843 holds the expected Go text for none, includeComputed, includeEmpty, revealSensitive, showReferences and all four options, plus a changed-field encode (776-801) and a hand-built encode (803-843); printing at 845-853 and the pretty log at 855-896. The diff test at 905-916 expects 'Diff: no changes, 0 unchanged.' with no change for the app.web resource, which matches Go's lifecycle for provider-less types (xcl/internal/parser/lifecycle.go:272-275 'Resources without a provider take no part'). Note: the diff expectation is no-change text, not a configuration text; I judge it met because Go itself produces no change for this type. Tests not run by me."
+            },
+            {
+              "criterion": 8,
+              "verdict": "met",
+              "evidence": "test/integration/website-examples.test.ts:34-66 registers, applies and reads back the 'Object values' example in TypeScript (ObjectValuesApp with ObjectValuesEndpoint), and lines 68-276 do the same for the assembled App (health, volume, listener, labels, default_endpoint, token from env, computed endpoint unset, encode as Go text). The website page source is not in the repos on disk, so the examples could not be compared word for word with xcl.dev; judged against the test's own statement that they reproduce the page."
+            }
+          ],
+          "decision": "impossible",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T10:52:23Z",
+          "round": 2,
+          "attempt": 1,
+          "goal": {
+            "item": "40eaa9fb-c72a-4dcc-93e5-3d95faf34023",
+            "title": "Prove object values end to end in TypeScript",
+            "criteria": [
+              "`default_endpoint = { port = 80, tls = true }` gives an instance with both values, `{ port = 80 }` gives `tls` its default, and a left-out optional field with no default is unset.",
+              "`{ tls = true }` is reported naming `port` at the attribute's position, at the stage and with the text Go reports.",
+              "A nested `default_endpoint { ... }` block is refused with Go's message.",
+              "An object's sensitive value is masked in events and state; its computed value is absent from configuration (setting it is refused at validate with Go's text), is unset after apply because a TypeScript type has no provider, and a record carrying one encodes as Go's does; and its nested object is an instance of its class.",
+              "Lists and maps of objects decode in order and by key, and an element missing a required field is reported naming it.",
+              "The same values come back after apply, after a load in a new process and from an event's entity data.",
+              "Encoding with each of the four options, printing, the pretty log and a diff after changing one field inside an object give the expected configuration text.",
+              "The website's \"Object values\" and assembled `App` examples, written in TypeScript, register, apply and read back."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/object-values.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/encoding.test.ts"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/xcl/hclsyntax/structure.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/helpers/plugins.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/entities.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/state.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/events.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/print.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/prettylog.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "gotchas/timing-tests-need-a-baseline.md"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "default_endpoint.port"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/parser/lifecycle.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/website-examples.test.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript test/integration/object-values.test.ts:122-169 applies default_endpoint = { port = 80, tls = true } and checks port 80 and tls true, applies { port = 80 } and checks tls defaults to false, and checks the optional path is undefined (lines 156-169). Unit coverage in test/unit/hydrate.test.ts (staged diff) lines 595-613."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "object-values.test.ts:189-210 asserts an apply-stage problem at line 3, column 22, summary 'Unsuitable value type', detail 'Attribute \"default_endpoint\": Unsuitable value: attribute \"port\" is required'. The Go text is produced by xcl internal/xcl/gohcl/decode.go:506-523 (fmt 'Attribute %q: %s' at decode.go:573 with 'Unsuitable value: %s') and the cty message 'attribute %q is required' at internal/cty/convert/mismatch_msg.go:124. Read-only, so the actual run was not executed."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "object-values.test.ts:236-259 writes a nested default_endpoint { } block and asserts validate refuses it with summary 'Unsupported block type' and detail 'Blocks of type \"default_endpoint\" are not expected here.', the same bare form as Go's parity expectation at xcl bindings/libxcl/cmd/parity/main_test.go:530. The comment at lines 227-234 explains why there is no suggestion suffix."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "Masking: object-values.test.ts:274-312 checks the redacted token in the event data (regex on '\"token\":{\"xcl_masked\":\"redact\"...' and no s3cret) and in state.json under a state mask. Nested instance: lines 314-322. Computed unset after apply: lines 331-337. Validate refusal with Go's text: lines 339-359 expecting 'resource 'app.web' sets computed field 'backend.address', computed fields are set by the provider and cannot be configured', which matches xcl internal/parser/validate.go:415-416. Record encoding: lines 383-408 (includeComputed on and off, and a top-level computed object)."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "object-values.test.ts:427-453 checks list order and map keys with instances of Endpoint. Lines 455-497 check that a list element missing port is reported at line 3, column 15, and a map element 'https' missing port at column 12, each with the detail naming the attribute and element."
+            },
+            {
+              "criterion": 6,
+              "verdict": "met",
+              "evidence": "After apply: object-values.test.ts:501-521. Load in a new process via runScenario, with a second Config calling load() and find(), at lines 605-645. From an event's entity data via successOf(...).entity(App): lines 523-559."
+            },
+            {
+              "criterion": 7,
+              "verdict": "met",
+              "evidence": "object-values.test.ts:733-774 covers the four options (includeComputed, includeEmpty, revealSensitive, showReferences) and all four together, against ENCODED_EXPECTED (lines 650-731). Printing: lines 845-853. Pretty log: lines 855-896. Diff after changing one field inside an object: lines 905-916, expecting 'Diff: no changes, 0 unchanged.' justified by the comment that cites internal/parser/lifecycle.go:272 and :297 (handledWithoutProvider). The 'Diff:' string itself is not in xcl-typescript/src, so the Go text was not confirmed from source. A field-change encoding test is also at lines 776-801."
+            },
+            {
+              "criterion": 8,
+              "verdict": "met",
+              "evidence": "xcl-typescript test/integration/website-examples.test.ts:53-66 registers and applies the Object values example in TypeScript and reads it back. Lines 154-230 read back the assembled App's attributes, nested block, list and named blocks, object value, redacted token and unset computed endpoint. Lines 271-276 encode it as Go's text."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [
+        {
+          "at": "2026-11-17T10:50:59Z",
+          "round": 1,
+          "decision": "recheck",
+          "reason": "user chose option 1: spec and plan criterion amended (no provider for TypeScript types)"
+        }
+      ],
+      "attempts": 3,
+      "state": "accepted"
+    },
+    {
+      "item": "6e3f571a-2f80-4921-8db0-57d219ef17b7",
+      "title": "Refer to whole entities from TypeScript",
+      "checks": [
+        {
+          "at": "2026-11-17T11:09:05Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "6e3f571a-2f80-4921-8db0-57d219ef17b7",
+            "title": "Refer to whole entities from TypeScript",
+            "criteria": [
+              "A field typed by a class with a label or meta field is described as an entity value and one typed by any other class as an object value, alone or in a list or map.",
+              "`database = database.postgres.main` and `databases = [database.postgres.a, database.postgres.b]` give, after apply, instances holding each block's labels and attributes, and its address when the class declares a meta field.",
+              "A reference whose block does not fit the class fails at apply with Go's error and stage.",
+              "The same references come back after a load in a new process and from an event's entity data.",
+              "A reserved name declared on an entity-valued class, and a default other than an empty list or map on a reference, are each refused at registration.",
+              "Encoding, printing and diffs of an entity holding references give the expected text, including with references shown.",
+              "The website's references example, written in TypeScript, registers, applies and reads back."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/schema.ts"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/schema/v1.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "source.meta"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "meta.name"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/unit/schema.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/unit/hydrate.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/unit/record.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/references.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "meta.id"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "internal/parser/error_events_test.go"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/integration/website-examples.test.ts"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/references.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript/src/schema.ts objectShape (around lines 507-524): a class-valued type whose class has a label or meta field (isEntityClass in src/decorators.ts) is described as { entity: [...] }, any other class as { object: [...] }. attributeDocument/computedDocument route class thunks through shapeOf, and list/map shapes pass through shapeOf's isList/isMap branches. Tests: test/unit/schema.test.ts ~lines 2180-2271 (label-only, meta, label+meta, @Entity-only object, list, map)."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "test/integration/references.test.ts lines 130-182 check after apply: database is instanceof Postgres with location, port, kind and name, and meta.id 'database.postgres.a' (meta.id/name/type/subtype/file/line/column asserted at 149-162); databases is a 2-element list of Postgres instances in order with each label, attribute and address (164-182). Hydration path is src/hydrate.ts hydrateTyped and entityEnvelope."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "test/integration/references.test.ts lines 203-264: a cache block assigned to a Postgres-typed field, and a list element of the wrong block, are each expected at apply (validate passes, lines 266-281) with Go's summary 'Unsuitable value type' and detail 'Unsuitable value: attribute \"location\" is required'. The Go side produces 'Unsuitable value type' with 'Unsuitable value: %s' in xcl/internal/xcl/gohcl/decode.go:510-559. The exact 'is required' wording comes from cty's convert, which I could not grep in the tree and so could not confirm line by line."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "references.test.ts lines 311-345: an event with EventDataLevel.Processed (successOf(...).entity(App), events.ts:85) gives back meta.id, labels, attributes and both list elements. Lines 399-448: a new process running a script calls config.load() and finds app.web, printing instanceof, meta.id, labels, location and port for the single and list references, plus a label-only Cache reference."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "xcl-typescript/src/schema.ts:44 RESERVED = meta, disabled, depends_on, checked when asEntity is true (line ~123). A reference's default other than an empty list or map is refused at attributeDocument (~line 157-159: 'a reference has no default'). Tests: test/unit/schema.test.ts lines 2391-2435 (disabled, dependsOn as depends_on, label-only class with meta attribute refused) and 2459-2547 (instance, list, map and label-only initializers refused)."
+            },
+            {
+              "criterion": 6,
+              "verdict": "met",
+              "evidence": "test/integration/references.test.ts lines 450-561: encodeEntity and printEntity give REFERENCES_EXPECTED.resolved (references written as attributes) and .shown with showReferences: true (addresses). Hand-built entity encoding at 537-561; changed-attribute encoding at 511-535. Diff: lines 563-580 check a diff after changing a referenced block gives 'Diff: no changes, 0 unchanged.' The diff path has no showReferences option (PrintOptions in src/print.ts:23-26 has none), so 'with references shown' applies only to encode and print. Caveat: the diff test covers only the no-change case, and the expected text was hand-written from Go's behaviour, not generated; I could not confirm the exact '}, {' layout against Go's output in the tree."
+            },
+            {
+              "criterion": 7,
+              "verdict": "met",
+              "evidence": "xcl-typescript/test/integration/website-examples.test.ts lines 278-356: ReferencesPostgreSQL and ReferencesApp are written in TypeScript with the same fields as the website's Go example (location, optional port, label name, image, database, databases). The three tests register, apply via applied(t, REFERENCES, referencesRegistry()) and read back the app, the database with its address, and the ordered database list. The site page xcl-website/src/pages/language/references.mdx has Go and Python tabs only; the criterion does not require a TypeScript tab, so its absence is not a failure."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "ea168cb7-e5ed-4022-b628-c7d86b09147c",
+      "title": "Give Python references their labels and metadata",
+      "checks": [
+        {
+          "at": "2026-11-17T11:14:58Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "ea168cb7-e5ed-4022-b628-c7d86b09147c",
+            "title": "Give Python references their labels and metadata",
+            "criteria": [
+              "A `block=False` field typed by a dataclass with a `meta` or label field is described as an entity value, alone or in a list or map; one typed by any other dataclass is still an object value.",
+              "After apply, a reference gives the dataclass instance with the referenced block's labels and its `meta` filled.",
+              "A reserved name declared on such a dataclass is refused with a clear error.",
+              "A looked-up entity holding a reference encodes back to the same text as before it was read.",
+              "Every existing Python test passes unchanged."
+            ],
+            "scope": {
+              "repo": "xcl-python",
+              "files": [
+                {
+                  "repo": "xcl-python",
+                  "path": "xcl/_schema.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "xcl/_types.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "xcl.field"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/unit/test_schema.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/unit/test_hydrate.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/unit/test_record.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/integration/test_references.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/integration/test_singleton.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "learnings/test-suite-in-a-spec-worktree.md"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-python xcl/_schema.py:138-157: _is_entity_value returns not is_singleton(cls) (is_singleton at :103-110 is true only when the class has neither a top-level meta field nor a label field), and _value_type returns {\"entity\": ...} for those, {\"object\": ...} otherwise. It is applied to a direct block=False dataclass (_resolve :297-299), to list/dict elements via _scalar_or_collection (:365-366, reached for block=False collections since :312 and :326 skip the block path), and tests cover it in tests/unit/test_schema.py:338-396 (direct, label, two labels, list, map, optional) and the plain-object case at :399-417, plus test_hydrate.py:137-140 and test_record.py:239-298."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "xcl/_schema.py:592-600 hydrates a block=False entity value through _hydrate_into(annotation, value, Meta), so meta is filled, and _hydrate_value handles lists/maps via _element_options (:564-568). tests/integration/test_references.py:95-109 applies a config against the real engine and asserts isinstance PostgreSQL, location/port, and meta id/name/type/subtype from the referenced database block; :112-121 checks list elements; :124-139 checks label fields filled from the referenced block (NamedDatabase with kind and handle); :142-155 checks reload from saved state."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "xcl/_schema.py:160-179 (_is_base_field), reached for entity values through _fields_of(cls, top=True) at :156: a field named disabled or depends_on raises SchemaError with '\"\u003cname\u003e\" is held by every block and cannot be declared, the class reads it from meta', and a meta field of a non-Meta type raises a metadata error. tests/unit/test_schema.py:437-484 assert the exact messages for disabled, depends_on and a str-typed meta."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "tests/integration/test_references.py:158-172 applies WEBSITE, finds app.web, calls c.encode_entity(web, show_references=True) (encode_entity exists at xcl/config.py:326), and asserts the output is the original text: app \"web\" with image, database = database.postgres.main, and databases = [database.postgres.main, database.postgres.replica]. The record side is also covered by tests/unit/test_record.py:211-214 (record_of of a hydrated entity holding references equals the source record). The assertion's pass rests on the whole-suite verification run (1000 passed), which I did not re-run."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "xcl-python.diff shows only added lines in the existing tests: tests/unit/test_hydrate.py hunk @@ -274,3 +274,135 @@, tests/unit/test_record.py @@ -533,3 +533,153 @@, tests/unit/test_schema.py @@ -548,3 +548,181 @@, with no '-' lines, so no existing test was edited or removed. tests/integration/test_references.py is untracked (xcl-python.status) and is new, not an existing test. The whole-suite run (XCL_TEST_STRICT=1, 1000 passed, 1 pre-existing skip) is the evidence that they pass; I did not re-run it."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "7f9fbc4c-9af9-459d-a5d7-bc9f861b5925",
+      "title": "Add the object values parity fixture",
+      "checks": [
+        {
+          "at": "2026-11-17T11:18:07Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "7f9fbc4c-9af9-459d-a5d7-bc9f861b5925",
+            "title": "Add the object values parity fixture",
+            "criteria": [
+              "Go's parity program produces a complete, deterministic record for the fixture, with encode texts for every entity under all sixteen option combinations.",
+              "The record's entities hold the object values, and the referenced entities' labels, attributes and metadata.",
+              "The diff of the changed configuration gives Go's record for registered types, which take no part in a diff (no changes).",
+              "Every existing parity fixture's record is unchanged."
+            ],
+            "scope": {
+              "repo": "xcl",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "bindings/libxcl/testdata/parity/object_values/types.json"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "test/parity/types.ts"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "bindings/libxcl/testdata/parity/object_values/main.xcl"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "bindings/libxcl/testdata/parity/object_values/changed/main.xcl"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "app.web"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "bindings/libxcl/testdata/parity/object_values/hand_built.json"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "bindings/libxcl/testdata/parity/README.md"
+                },
+                {
+                  "repo": "xcl",
+                  "path": "bindings/libxcl/cmd/parity/main_test.go"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "bindings/libxcl/cmd/parity/main.go:608-649 (encode) walks every non-builtin entity of c.Entities() and, for each of encodeCombinations() (16 masks, main.go:566-589), records looked_up and saved texts; output is map-keyed and marshalled sorted, so the record is deterministic. main_test.go (appended, diff hunk @@ -762,3 +762,93) TestParityObjectValuesEncodesEveryEntityUnderEveryCombination asserts the five expected ids (app.edge, app.web, database.postgres.a/b/main) and that each has all 16 names from encodeCombinationNames (main_test.go:355-372) under looked_up and saved. TestParityObjectValuesDeterministic-style check is TestParityRecordIsDeterministicForObjectValues (main_test.go, diff line 10-15). Test pass per the verification run supports this; I could not execute go test myself."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "object_values/main.xcl:14-20 defines app.web with default_endpoint, endpoints, routes, database = database.postgres.main and databases = [a, b]; main_test.go TestParityObjectValuesFixtureRecordsObjectValues (diff lines 40-55) checks the object values (port 80, tls true, token \"(sensitive)\", endpoints, routes admin/public) in record entities, and TestParityObjectValuesFixtureRecordsReferencedEntities (diff lines 57-78) checks the referenced database's location, port, meta id/name/type/subtype and the list members' meta ids, ports and locations."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "object_values/changed/main.xcl:16 changes only app.web default_endpoint port 80 -\u003e 81 (the only difference from main.xcl). main_test.go TestParityObjectValuesDiffOfRegisteredTypesHasNoChanges (diff lines 90-98) asserts diff_changed.resources is empty and printed_diff_changed is \"Diff: no changes, 0 unchanged.\\n\". types.json registers the app and database types as config-only schema types, which is the basis for having no provider. The assertion's correctness rests on the passing test run, which I could not re-execute."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "Staged/status for xcl shows only bindings/libxcl/cmd/parity/main_test.go and bindings/libxcl/testdata/parity/README.md modified (xcl.status lines 1-2); all other parity fixture directories are untouched. The main_test.go diff is append-only (@@ -762,3 +762,93) and the README diff only adds a paragraph (@@ -63,6 +63,17 @@ with no removed lines), so no existing fixture's record or expectation changes. The new object_values directory is untracked and does not alter other fixtures."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "e9cd4248-7823-4d0c-8a0a-2456b40b5f6c",
+      "title": "Run the object values fixture in the TypeScript parity suite",
+      "checks": [
+        {
+          "at": "2026-11-17T11:21:40Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "e9cd4248-7823-4d0c-8a0a-2456b40b5f6c",
+            "title": "Run the object values fixture in the TypeScript parity suite",
+            "criteria": [
+              "Against an xcl checkout holding the fixture, TypeScript gives the same record as Go, with typed lookups too.",
+              "The TypeScript classes' schema equals the fixture's types.",
+              "Against an xcl checkout without the fixture, the new tests skip and every other parity test still runs strictly."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/parity/types.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "types.json"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "hand_built.json"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "main.xcl"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/parity/parity.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/helpers/engine.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/parity/run.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "test/parity/types.test.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "build/plugins/parity"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript test/parity/parity.test.ts:299-303 adds \"parity object_values\", which runs the Go and Node parity programs on the object_values fixture and calls assertSameRecord. Lines 364-368 add \"parity object_values with typed lookups\" with --typed-lookups. Lines 370-378 check the hand-built texts for app.edge, database.postgres.main and app.web. The fixture exists at xcl worktree bindings/libxcl/testdata/parity/object_values (types.json, main.xcl, hand_built.json, changed/main.xcl). I did not re-run the tests; the supplied verify result (1483 pass, 0 fail, 0 skipped) is consistent with this. Runtime equality is evidenced by that result, not by the files alone."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "xcl-typescript test/parity/types.ts:139-151 defines ObjectValuesEndpoint, ObjectValuesPostgres and ObjectValuesApp, and FIXTURES maps object_values to [ObjectValuesPostgres, ObjectValuesApp] (line 179). Against the fixture types.json: Postgres has location (string) and port (Int, default 5432, optional). App has image, default_endpoint (object: port Int, tls Boolean default false, path optional string, token optional sensitive), endpoints and routes (optional, empty-initialised so no default, no nullable), database (optional reference) and databases (optional list of references). Field order matches. Nullable comes from src/schema.ts:154 for optional attributes without an initializer, which matches the fixture's nullable on path and database. The optional-sensitive token is never nullable, as in the fixture. types.test.ts:773-775 asserts derived(\"object_values\") deep-equals documents(\"object_values\")."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "xcl-typescript test/parity/run.ts:82-92 adds fixtureMissing(name), which returns a plain reason string (not skipReason) when the fixture directory is absent, so it skips even under XCL_TEST_STRICT=1. The three new tests in parity.test.ts:299, 364, 370 and the one in types.test.ts:773 use `skip: needsPrograms || fixtureMissing(\"object_values\")`. The existing tests keep their skip values; missingFixtures() (parity.test.ts:23-29) still goes through skipReason, so it throws in strict mode when the fixture root is missing. The supplied verify result (91 tests, 87 pass, 4 skipped, exactly the four object_values tests with the expected reason) is consistent with this. I did not re-run it."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "ef722637-8d39-433a-ac92-32fb03821d3a",
+      "title": "Run the object values fixture in the Python parity suite",
+      "checks": [
+        {
+          "at": "2026-11-17T11:24:51Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "ef722637-8d39-433a-ac92-32fb03821d3a",
+            "title": "Run the object values fixture in the Python parity suite",
+            "criteria": [
+              "Against an xcl checkout holding the fixture, Python gives the same record as Go.",
+              "The Python dataclasses' schema equals the fixture's types.",
+              "Against an xcl checkout without the fixture, the new tests skip and every other parity test still runs strictly."
+            ],
+            "scope": {
+              "repo": "xcl-python",
+              "files": [
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/parity/types.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/parity/test_parity.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "pytest.skip"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/parity/test_types.py"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "tests/parity/conftest.py"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "The new test test_parity_object_values (xcl-python tests/parity/test_parity.py:154-159) runs both parity programs on the object_values fixture via run_parity and calls assert_same_record. The fixture exists in the xcl worktree (bindings/libxcl/testdata/parity/object_values/ holds types.json, main.xcl, changed/main.xcl, hand_built.json). The supplied strict run with XCL_SRC pointing at that worktree and plugins rebuilt from it reports 33 passed, exit 0, including test_parity_object_values. I did not re-run it, so this rests on that reported result plus the test wiring I read."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "tests/parity/types.py:160-185 defines ObjectValuesEndpoint, ObjectValuesPostgres and ObjectValuesApp, and types.py:201 registers them as FIXTURES['object_values'] = [('database','postgres',ObjectValuesPostgres), ('app',None,ObjectValuesApp)] in types.json order. Reading them against types.json: the Endpoint fields (port int, tls bool default False, path str|None, token Sensitive|None) match the object shape in the fixture; Postgres (location str, port int default 5432, meta) matches the database/postgres entity; App's default_endpoint, endpoints, routes, database and databases are all block=False, matching the fixture's object/list/map/entity types. test_types.py:68-71 asserts _derived('object_values') == _documents(parity_fixtures,'object_values'). The reported strict run passed that test."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "fixture_present (tests/parity/conftest.py:38-47) calls pytest.skip directly when the fixture directory is missing, so it skips even under XCL_TEST_STRICT=1, unlike xcl_source.skip which fails in strict mode. The three new tests all call it first: test_parity.py:155, :163 and test_types.py:69. The parity_fixtures fixture still uses xcl_source.require (conftest.py:33-35), so the other tests still fail strictly when the checkout or path is missing. The reported run at the pin (XCL_SRC=/tmp/x/xcl-pin, no object_values directory) gives 30 passed and 3 skipped in the parity run, and 1000 passed and 4 skipped in the whole suite, with the 3 skips being the object_values tests and the pre-existing test_load.py inprocess skip. The diff touches only tests/parity/conftest.py, test_parity.py, test_types.py and types.py for this item; other files in the diff belong to earlier accepted tasks."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "2452870d-4569-49cb-a33e-357d3e7bc076",
+      "title": "Document object values and references in the TypeScript package",
+      "checks": [
+        {
+          "at": "2026-11-17T11:28:29Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "2452870d-4569-49cb-a33e-357d3e7bc076",
+            "title": "Document object values and references in the TypeScript package",
+            "criteria": [
+              "The README's types section shows an object attribute, a list and a map of objects, and an entity reference.",
+              "The parity notes map Go's struct-typed attributes and Python's `block=False` to the TypeScript form, and list no gap for them.",
+              "The generated API reference has a described entry for the class-valued type form and for each decorator that accepts it, and the docs check passes."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "README.md"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "PARITY.md"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/decorators.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/sensitive.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "gotchas/typedoc-throws-and-signature-text.md"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/index.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "README.md:119-181 (the 'Object values and references' subsection under 'Your own types'): `@Attribute(() =\u003e Endpoint)` for an object attribute (defaultEndpoint), `@Attribute([() =\u003e Endpoint])` for a list of objects (endpoints), `@Attribute({ map: () =\u003e Endpoint })` for a map of objects (routes), and `@Attribute(() =\u003e Postgres)` / `@Attribute([() =\u003e Postgres])` for an entity reference (database, databases), with matching HCL at README.md:171-179."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "PARITY.md:66-68 (Registries table) maps Go's struct-typed attribute `Endpoint \\`xcl:\"default_endpoint\"\\`` and `[]Endpoint`/`map[string]Endpoint` to `@Attribute(() =\u003e Endpoint)`, `@Attribute([() =\u003e Endpoint])` and `@Attribute({ map: () =\u003e Endpoint })`, and names Python's `xcl.field(block=False)` for each (the Python side is confirmed by xcl-python/xcl/_types.py:119-120). PARITY.md:76 gives the shared entity-vs-object rule for both languages. A grep for 'gap' in PARITY.md returns nothing, and the 'Not applicable' section (PARITY.md:141-148) does not list these forms, so no gap is listed for them."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "src/index.ts:12 exports the `ClassThunk` type. In the generated reference /tmp/x/ref.json: `xcl-lang.ClassThunk` (line 1670) has a description; `TypeSpec` (line 1681) describes the class-thunk form and links to ClassThunk; `Attribute` (lines 1785-1787) has a description covering the single, list and map forms; `Computed` (line 1811) has a description saying it takes a ClassThunk. `Sensitive` is refused for this form, and its doc comment in src/sensitive.ts:65-80 says so. The docs check was reported as passing (`--check` exit 0, 13/13 reference tests) in the scratch clone /tmp/x/pr4, not in the worktree, because PR #4 is not on this branch. I did not re-run it; I judged from the reference output and the sources."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "f20eb83b-934c-42bd-a4ad-78555a1c04ed",
+      "title": "Amend the TypeScript entity types design",
+      "checks": [
+        {
+          "at": "2026-11-17T11:32:37Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "f20eb83b-934c-42bd-a4ad-78555a1c04ed",
+            "title": "Amend the TypeScript entity types design",
+            "criteria": [
+              "The design's rules table lists object attributes, lists and maps of them, and entity references, with the rule deciding the entity form.",
+              "The design's example declares an object attribute and a reference exactly as the package accepts them."
+            ],
+            "scope": {
+              "repo": "xcl",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "typescript-entity-types.md"
+                },
+                {
+                  "repo": "xcl",
+                  "path": ".spektacular/design/typescript-entity-types.md"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "/home/nicj/code/github.com/jumppad-labs/xcl/.spektacular/design/typescript-entity-types.md lines 258-260 of the rules table list object attributes (`@Attribute(() =\u003e T)`, object value checked against T's fields), lists and maps of them (`@Attribute([() =\u003e T])`, `@Attribute({ map: () =\u003e T })`, line 259), and entity references (line 260: `@Attribute(() =\u003e T)` where T has a `@Label()` or `@Meta()` field, alone, in a list or in a map). Line 260 states the rule that decides the entity form: a Label or Meta field makes it an entity value, and line 267 restates it."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "The design's 'Defining types' block (lines 223-227) declares `@Attribute(() =\u003e Endpoint, { optional: true }) defaultEndpoint?: Endpoint;` (object value) and `@Attribute(() =\u003e Postgres, { optional: true }) database?: Postgres;` (reference; Postgres has `@Meta()` at line 232). The package accepts this: xcl-typescript src/decorators.ts:186 `Attribute(type: TypeSpec, options: FieldOptions)`, where TypeSpec includes `ClassThunk` (line 44, `() =\u003e EntityClass`) and FieldOptions has `optional?: boolean` (line 64). isClassThunk (line 80) and the entity-value handling at src/hydrate.ts:307-311 and 509-511 cover it. The compiled check was reported by the caller but not rerun by me; the judgement rests on the source signatures."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "0e4243ef-9b28-4b7f-9189-def4388fa736",
+      "title": "Release xcl-python with entity references",
+      "checks": [
+        {
+          "at": "2026-11-17T11:39:23Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "0e4243ef-9b28-4b7f-9189-def4388fa736",
+            "title": "Release xcl-python with entity references",
+            "criteria": [
+              "A new xcl-python version is on PyPI carrying the entity form."
+            ],
+            "scope": {
+              "repo": "xcl-python",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "architecture/release-chain.md"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "release.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "No release has been made. The verify summary states no release was made, and the pointers give the latest xcl-python tag as v0.15.0, with the entity work uncommitted on branch spek/20261116075333-82ea8cf0-typescript-object-and-entity-fields. The plan marks this item as human-executed: a minor-labelled PR must be merged on GitHub so that .github/workflows/tag.yml and release.yml tag and publish. Searching the xcl-python code root (.github/workflows/tag.yml, release.yml, and the .spektacular knowledge tree) found no new version string beyond v0.15.0, and nothing in the staged diff or status for xcl-python shows a version bump or PyPI publication. The criterion can be met by the human release step, but the files do not show it yet. PyPI itself could not be queried from this read-only context."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T11:40:06Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "0e4243ef-9b28-4b7f-9189-def4388fa736",
+            "title": "Release xcl-python with entity references",
+            "criteria": [
+              "A new xcl-python version is on PyPI carrying the entity form."
+            ],
+            "scope": {
+              "repo": "xcl-python",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "architecture/release-chain.md"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "release.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "No new xcl-python release exists in the code root. xcl-python/xcl/_version.py:14 still reads __version__ = \"0.5.0.dev0\" with __engine_version__ = \"v0.0.0-dev\" (line 17), so no release version is stamped. A search of xcl-python/.git for refs/tags v0.15 through v0.19 or v0.2x found nothing, so no tag newer than the latest v0.15.0 exists locally. The release is produced only by merging a minor-labelled PR, which tag.yml (xcl-python/.github/workflows/tag.yml:8-25) turns into a tag that starts release.yml (xcl-python/.github/workflows/release.yml:29-36, publishing via PyPI Trusted Publishing). Nothing in the staged work or the scope files performs or shows that publication. This is an action outside the repo and the plan marks it human-executed, so the criterion can be met but the files do not show it yet. PyPI itself was not checked, since this review is read-only and has no network access."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T11:40:36Z",
+          "round": 1,
+          "attempt": 3,
+          "goal": {
+            "item": "0e4243ef-9b28-4b7f-9189-def4388fa736",
+            "title": "Release xcl-python with entity references",
+            "criteria": [
+              "A new xcl-python version is on PyPI carrying the entity form."
+            ],
+            "scope": {
+              "repo": "xcl-python",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "architecture/release-chain.md"
+                },
+                {
+                  "repo": "xcl-python",
+                  "path": "release.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "No new xcl-python version is shown as released. The xcl-python worktree (/home/nicj/code/github.com/jumppad-labs/xcl/.spektacular/worktrees/20261116075333-82ea8cf0-typescript-object-and-entity-fields/xcl-python) has no tag newer than v0.15.0 in its .git (grep for v0.15 to v0.29 found nothing), and xcl/_version.py:14 still reads __version__ = \"0.5.0.dev0\" with __engine_version__ = \"v0.0.0-dev\" at line 17. The release is a human action (merge of a minor-labelled PR, then .github/workflows/tag.yml and release.yml in the xcl-python code root publish), and the verify summary confirms no release was made. I could not check PyPI itself from a read-only review, so this verdict rests on the local tag and version state; the item is pending the human release step and the criterion is not yet satisfied."
+            }
+          ],
+          "decision": "exhausted",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [
+        {
+          "at": "2026-11-17T11:40:36Z",
+          "round": 1,
+          "decision": "skip",
+          "reason": "done by a person after implementation, per the release plan"
+        }
+      ],
+      "attempts": 3,
+      "state": "skipped"
+    },
+    {
+      "item": "b180820e-62a6-45ce-abd2-4112d669fb1e",
+      "title": "Release xcl-lang with object values and references",
+      "checks": [
+        {
+          "at": "2026-11-17T11:41:31Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "b180820e-62a6-45ce-abd2-4112d669fb1e",
+            "title": "Release xcl-lang with object values and references",
+            "criteria": [
+              "A version of xcl-lang later than the one first carrying the API reference is on npm and accepts the new declarations.",
+              "Its GitHub release has `xcl-lang-\u003cversion\u003e-reference.json` attached."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "release.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "No release later than the API-reference release exists yet. The pointers give the latest tag as v0.1.1 and the API-reference release (xcl-typescript PR #4) is still open. Nothing was published: the release is a human action (merge a minor-labelled PR), and the publish job in /home/nicj/code/github.com/jumppad-labs/xcl/.spektacular/worktrees/20261116075333-82ea8cf0-typescript-object-and-entity-fields/xcl-typescript/.github/workflows/release.yml:364-414 publishes xcl-lang only on a tag push. The criterion can be met by that release, so it is not impossible."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "The GitHub release is created by the github-release job in .github/workflows/release.yml:563-592 with `gh release create ... --notes ... --generate-notes` and no asset attached. A grep of xcl-typescript/.github for 'reference.json', 'gh release upload' and '--attach' returns no matches, and no step in the workflow produces an xcl-lang-\u003cversion\u003e-reference.json file. release.yml is the file this item may change, so adding the attachment is possible and the criterion is not impossible, but the file does not show it yet."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T11:42:08Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "b180820e-62a6-45ce-abd2-4112d669fb1e",
+            "title": "Release xcl-lang with object values and references",
+            "criteria": [
+              "A version of xcl-lang later than the one first carrying the API reference is on npm and accepts the new declarations.",
+              "Its GitHub release has `xcl-lang-\u003cversion\u003e-reference.json` attached."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "release.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "Nothing in the files shows a release after the API reference. The brief gives latest tag v0.1.1 and says the API reference release (xcl-typescript PR #4) is still open. The release is a human action (a minor-labelled PR merge) that has not happened, and xcl-typescript/.github/workflows/release.yml has no step that publishes a newer version than the one carrying the reference. Searching the diff at .spektacular/tmp/20261116075333-82ea8cf0-typescript-object-and-entity-fields/goal-check/xcl-typescript.diff for release.yml, reference.json or gh release upload returns nothing."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "xcl-typescript/.github/workflows/release.yml, the file this item may change, has no step that attaches xcl-lang-\u003cversion\u003e-reference.json. The github-release job (lines 563-592) runs only gh release create with --notes and --generate-notes, and no gh release upload is present. A search of the whole xcl-typescript worktree for 'reference.json' finds no match in xcl-typescript; the matches are in xcl-python and xcl. The xcl-typescript diff does not touch release.yml. The release itself has not been made, so the asset is not on any GitHub release."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T11:42:44Z",
+          "round": 1,
+          "attempt": 3,
+          "goal": {
+            "item": "b180820e-62a6-45ce-abd2-4112d669fb1e",
+            "title": "Release xcl-lang with object values and references",
+            "criteria": [
+              "A version of xcl-lang later than the one first carrying the API reference is on npm and accepts the new declarations.",
+              "Its GitHub release has `xcl-lang-\u003cversion\u003e-reference.json` attached."
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "release.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "The API reference is not released yet. The latest tag is v0.1.1 and the release carrying the reference is xcl-typescript PR #4, which is still open, so no newer xcl-lang version is on npm. The release workflow at xcl-typescript/.github/workflows/release.yml:35-41 runs on label merges or a manual tag, and nothing in the diff or status has made a release. The criterion can still be met by merging the minor-labelled PR, so it is not impossible."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "No GitHub release exists for the new version, so nothing can carry xcl-lang-\u003cversion\u003e-reference.json. The release workflow would only attach it after publishing (release.yml publish steps around lines 400-414 publish the xcl-lang tarball), and the in-scope file release.yml shows no change for this item in the staged diff. The criterion depends on the same release as criterion 1 and can still be met, so it is not impossible."
+            }
+          ],
+          "decision": "exhausted",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [
+        {
+          "at": "2026-11-17T11:42:44Z",
+          "round": 1,
+          "decision": "skip",
+          "reason": "done by a person after implementation, per the release plan"
+        }
+      ],
+      "attempts": 3,
+      "state": "skipped"
+    },
+    {
+      "item": "92f103de-bae1-4752-869c-d4b7378dfc5e",
+      "title": "Merge the object values fixture into xcl",
+      "checks": [
+        {
+          "at": "2026-11-17T11:43:14Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "92f103de-bae1-4752-869c-d4b7378dfc5e",
+            "title": "Merge the object values fixture into xcl",
+            "criteria": [
+              "The fixture is on xcl's main branch and the bindings check passed for it in Python and TypeScript on Linux, macOS and Windows."
+            ],
+            "scope": {
+              "repo": "xcl",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "bindings.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "The fixture is not on xcl's main branch. The staged status for xcl lists bindings/libxcl/testdata/parity/object_values/{main.xcl,types.json,hand_built.json,changed/main.xcl} as untracked (??) in .spektacular/tmp/20261116075333-82ea8cf0-typescript-object-and-entity-fields/goal-check/xcl.status lines 3-6, and the fixture files exist only in the worktree at .spektacular/worktrees/20261116075333-82ea8cf0-typescript-object-and-entity-fields/xcl/bindings/libxcl/testdata/parity/object_values/. No merge or commit to main is shown. The verify summary states no verification command was run, and the bindings check (.github/workflows/bindings.yml) runs only on a pull request on GitHub, so no evidence shows it passed for Python or TypeScript on Linux, macOS or Windows."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T11:43:43Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "92f103de-bae1-4752-869c-d4b7378dfc5e",
+            "title": "Merge the object values fixture into xcl",
+            "criteria": [
+              "The fixture is on xcl's main branch and the bindings check passed for it in Python and TypeScript on Linux, macOS and Windows."
+            ],
+            "scope": {
+              "repo": "xcl",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "bindings.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "The fixture is not on xcl's main checkout: Glob for bindings/libxcl/testdata/parity/object_values/** under /home/nicj/code/github.com/jumppad-labs/xcl returned no files. It exists only in the feature worktree (.spektacular/worktrees/20261116075333-82ea8cf0-typescript-object-and-entity-fields/xcl/bindings/libxcl/testdata/parity/object_values/ with main.xcl, types.json, hand_built.json and changed/main.xcl), as the pointers state it is uncommitted on branch spek/20261116075333-82ea8cf0-typescript-object-and-entity-fields. The staged xcl diff (.spektacular/tmp/.../goal-check/xcl.diff) only adds the parity test code and docs that reference object_values. No evidence of a merged pull request or of a passing bindings.yml run for Python or TypeScript on Linux, macOS or Windows exists in the files; the verification summary says no command was run. The item is marked human-executed, so the criterion can be met once the pull request is merged and the checks pass, but the files do not show it yet."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-17T11:44:21Z",
+          "round": 1,
+          "attempt": 3,
+          "goal": {
+            "item": "92f103de-bae1-4752-869c-d4b7378dfc5e",
+            "title": "Merge the object values fixture into xcl",
+            "criteria": [
+              "The fixture is on xcl's main branch and the bindings check passed for it in Python and TypeScript on Linux, macOS and Windows."
+            ],
+            "scope": {
+              "repo": "xcl",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "bindings.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "The fixture is not on xcl's main branch. The pointers say bindings/libxcl/testdata/parity/object_values/ is uncommitted on branch spek/20261116075333-82ea8cf0-typescript-object-and-entity-fields. The worktree glob at .spektacular/worktrees/20261116075333-82ea8cf0-typescript-object-and-entity-fields/xcl/bindings/libxcl/testdata/parity/object_values/ finds main.xcl, changed/main.xcl, types.json and hand_built.json, which fits an uncommitted working tree. The bindings check is .github/workflows/bindings.yml (xcl, lines 27-75): it runs on pull_request into main, calls the python and typescript test.yml workflows at scope smoke (ubuntu, macos and windows runners), and gates on the bindings job. The verification summary says no pull request was opened or merged and no verification command was run, so no passing bindings check for this fixture on Linux, macOS or Windows is shown. Criterion can still be met by a human merging the pull request, so this is not_met rather than impossible. Caveat: I could not run git on main (no shell tool available), so the main-branch absence rests on the pointer and the uncommitted-worktree evidence, not on a git ls-tree of main."
+            }
+          ],
+          "decision": "exhausted",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [
+        {
+          "at": "2026-11-17T11:44:21Z",
+          "round": 1,
+          "decision": "skip",
+          "reason": "done by a person after implementation, per the release plan"
+        }
+      ],
+      "attempts": 3,
+      "state": "skipped"
+    }
+  ]
+}

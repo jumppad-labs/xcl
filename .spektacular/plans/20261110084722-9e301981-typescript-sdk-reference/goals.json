@@ -126,6 +126,1822 @@
       "decisions": [],
       "attempts": 1,
       "state": "accepted"
+    },
+    {
+      "item": "43cab42d-61c3-4aba-84f1-1a7ecaa56d60",
+      "title": "Complete the package's doc comments",
+      "checks": [
+        {
+          "at": "2026-11-15T11:04:39Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "43cab42d-61c3-4aba-84f1-1a7ecaa56d60",
+            "title": "Complete the package's doc comments",
+            "criteria": [
+              "The tool reports no undocumented public name or member, with no exclusions",
+              "Methods and functions document their parameters, return values and errors where they have them",
+              "Every documented error is written so the reference names its type",
+              "No code other than doc comments changes"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/index.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/config.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/registry.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/decorators.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/sensitive.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/diff.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/events.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/errors.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/mask.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/interrupt.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/print.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/prettylog.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "The verification run of node .github/scripts/api-reference.mjs --check with no exclusion options exited 0, and the tool (.github/scripts/api-reference.mjs:830-844, 865-876) fails on any undocumented public name or member. I could not re-run it (read-only). Spot checks of public members in the diff (config.ts, registry.ts, hydrate.ts, sensitive.ts, decorators.ts) found each documented, and none of the unchanged public members I checked was missing a comment. The one remaining gap, Config.close, already has a doc comment (config.ts:595-599)."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "Config.close() at xcl-typescript/src/config.ts:600-612 is public and can reject: it awaits this.#engine().release(handle), and internal/client.ts:53-58 throws InternalBindingError when the engine's release status is not OK. Its doc comment (config.ts:595-599) names no @throws, and no hunk of the staged diff (xcl-typescript.diff) adds one. Every other callable I checked in the diff documents its @param, @returns and @throws where it has them. close() needs an @throws {@link InternalBindingError} entry."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "Every @throws line in the staged diff uses the form @throws {@link Type} (e.g. config.ts:156-157, 196-206, decorators.ts, sensitive.ts:1384-1387, errors.ts). A grep for @throws lines without {@link across src/ returned no matches. The remaining prose error mentions name their type in backticks: Throws TypeError in print.ts:85, Rejects with InvalidArgumentError in config.ts:597, and Throws NotRegisteredError in hydrate.ts:115 (on public Entity.as, which also has a matching @throws) and hydrate.ts:177 (ClassMap.namesOf, an internal class). A grep for @throws followed by a brace and by a bare type name matched nothing."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "A grep of xcl-typescript.diff for added or removed lines whose first non-space character is not an asterisk or slash matched only the ---/+++ file headers, so every changed line is inside a comment. The emitted JavaScript was also verified identical (per the verification results). Out-of-scope note, not a criterion failure: the status file and diff also touch src/highlight/*.ts, src/entity.ts, src/engine-version.ts and src/internal/poll.ts, which the goal's file list does not name. Their changes are comments only."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-15T11:07:51Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "43cab42d-61c3-4aba-84f1-1a7ecaa56d60",
+            "title": "Complete the package's doc comments",
+            "criteria": [
+              "The tool reports no undocumented public name or member, with no exclusions",
+              "Methods and functions document their parameters, return values and errors where they have them",
+              "Every documented error is written so the reference names its type",
+              "No code other than doc comments changes"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/index.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/config.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/registry.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/decorators.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/sensitive.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/diff.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/events.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/errors.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/mask.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/interrupt.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/print.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/prettylog.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "Verification: node .github/scripts/api-reference.mjs --check with no exclusion options exits 0. Read the tool at xcl-typescript/.github/scripts/api-reference.mjs lines 330-356 and 866-876: --check reports every undocumented public name or member and exits 1 otherwise, and the only built-in exemptions are constructors (documented by the class comment, lines 330-345) and enum members, which the tool defines as public-but-exempt. No exclusion flag exists beyond --out/--source. Enum members are documented anyway (highlight/kinds.ts:11-60, events.ts:12-19). Caveat outside the verdict: the staged diff also changes src/engine-version.ts, src/entity.ts, src/highlight/*.ts, src/internal/poll.ts and src/highlight/vscode.ts, which are not in the goal's file list, so the scope rule is not followed even though the criterion holds."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "Audit reports 0 parameters without a description and 0 non-void return values without a description; only StateStore.save and StateStore.clear (void or Promise of void) lack one, as in the diff at internal/poll.ts. Errors are documented where functions throw: mask.ts:30 and :44 throw RangeError and aes256gcm/hmacSha256 document @throws RangeError (diff mask.ts hunks); print.ts:94 throw TypeError is documented on printDiff (diff print.ts @throws TypeError); prettylog.ts:104 and :108 InvalidArgumentError is documented on handler; registry.ts:121 and :203 SchemaError are documented on registerExternalPlugin and registerPlugin; config.ts:93, :161, :677, :680, :683, :690 are covered by @throws on constructor and the operations. Public throwers without a direct type in scope (hydrate.ts ClassMap, recordOf, recordBytes) are not exported from src/index.ts."
+            },
+            {
+              "criterion": 3,
+              "verdict": "not_met",
+              "evidence": "Every @throws in the diff names its type with {@link Type}, and the tool refuses any @throws without one. But one documented error in config.ts is not named: the Config class doc at config.ts:135-136 reads 'a registration the engine refuses rejects that first call', which documents a rejection without naming its error type (unchanged HEAD text, not touched by the diff). It should name the type, e.g. rejects with the error class the engine refusal maps to. Other prose mentions name their type (config.ts:78, :596; hydrate.ts:115, :177; entity.ts:15-16; sensitive.ts:90; registry.ts:67; highlight/vscode.ts:20). errors.ts:309-310 says 'throws this' inside the EngineExitedError class's own doc, which names the class and is acceptable."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "Scanned the full staged diff at .spektacular/tmp/.../goal-check/xcl-typescript.diff (1418 lines). Grepping for changed lines that are not comment lines (pattern for non-blank, non-comment starts after + or -) returns only the ---/+++ file headers, so every added or removed line is a JSDoc or comment line, including the out-of-scope files. Verification also shows old and new src compiled with --removeComments emit identical JavaScript (diff -r empty)."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-15T11:11:44Z",
+          "round": 1,
+          "attempt": 3,
+          "goal": {
+            "item": "43cab42d-61c3-4aba-84f1-1a7ecaa56d60",
+            "title": "Complete the package's doc comments",
+            "criteria": [
+              "The tool reports no undocumented public name or member, with no exclusions",
+              "Methods and functions document their parameters, return values and errors where they have them",
+              "Every documented error is written so the reference names its type",
+              "No code other than doc comments changes"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/index.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/config.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/registry.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/decorators.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/sensitive.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/hydrate.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/diff.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/events.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/errors.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/mask.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/interrupt.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/print.ts"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "src/prettylog.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "The verification run of node .github/scripts/api-reference.mjs --check with no exclusion options exited 0. The tool's own check (api-reference.mjs lines 867-876) prints every undocumented public name or member and exits 1 on any, and its only built-in exemptions are constructors and enum members (lines 329-345, 334). Neither the xcl-typescript.diff nor the source adds an @internal, ignore or exclusion tag to a public member; the @internal tags present in src (e.g. diff.ts:79 Diff.fromJSON, events.ts:62) are pre-existing HEAD context. Enum members are documented anyway (highlight/kinds.ts:11-37), and the class constructors that matter are documented (config.ts constructor doc in the diff at lines 150-160, registry.ts LocalRegistry and GitHubRegistry constructors at diff lines 1274 and 1329, errors.ts XclError constructor at diff line 675)."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "Parameters: every changed function, method and callable interface member carries @param tags, e.g. config.ts diff lines 154-160 and 1270-1278 (constructor), mask.ts diff lines 1158-1200, sensitive.ts diff lines 1401-1426, errors.ts diff lines 675-684 and 729-737. Return values: @returns is present wherever a value comes back, e.g. config.ts setup (diff line 194-204), diff.ts changed/resource (diff lines 598-614), mask.ts (diff lines 1160-1200), hydrate.ts Entity.as (diff lines 1065-1072). Errors: every throw in a public path is documented by @throws, e.g. RangeError in mask.ts:30 and :44 (documented at diff lines 1163 and 1178), TypeError in print.ts:94 (diff line 1262), SchemaError in registry.ts:121 and :203 (diff lines 1298, 1309, 1358), InvalidArgumentError in prettylog.ts:104-108 (diff line 1226), InvalidStyleError in highlight/validate.ts:29 (diff line 1033). I found no public throw left undocumented. Caveat: StateStore.save and StateStore.clear (poll.ts) and the Promise\u003cvoid\u003e methods (validate, apply, load, destroy, close, printEntity) have no @returns. I judged them as having no return value, since their type is void or resolves to nothing; this is a judgment, not a tool check."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "Every @throws in the diff uses the {@link Type} form (the tool refuses a @throws without it and exits 0). Every named type exists: each Xcl error class is exported from src/errors.ts (for example InternalBindingError at errors.ts:391, NotEncodableError at :211, MaskNotReversibleError at :221, SchemaError at :261), and the builtins are named as RangeError (mask.ts diff line 1163), TypeError (print.ts diff line 1262), and Error (highlight/vscode.ts diff line 1051). Prose mentions such as 'rejects with `InvalidArgumentError`' also name the type."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "In /home/nicj/code/github.com/jumppad-labs/xcl/.spektacular/tmp/20261110084722-9e301981-typescript-sdk-reference/goal-check/xcl-typescript.diff, every changed line in every src hunk is a comment line (a /** opener, a * continuation, or a */ closer). Grep found no +/- line that starts with code (the pattern for non-comment starts and for /-prefixed non-comment lines returned no matches), and no +/- line carries code after a */. src/index.ts changes are the comments on export lines (index.ts lines 9, 17, 36). The emitted JavaScript was verified identical in the run. Observation outside the criteria: the diff also touches src/engine-version.ts, src/entity.ts, src/highlight/*.ts and src/internal/poll.ts, which the goal's file list does not name. Those changes are comment-only and do not affect criterion 4, but the scope list is incomplete."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 3,
+      "state": "accepted"
+    },
+    {
+      "item": "c1d42031-5daf-4359-a904-7a06e38af506",
+      "title": "Run the doc comment check in CI",
+      "checks": [
+        {
+          "at": "2026-11-15T11:13:59Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "c1d42031-5daf-4359-a904-7a06e38af506",
+            "title": "Run the doc comment check in CI",
+            "criteria": [
+              "A pull request with an undocumented public method fails its required checks, naming the method",
+              "The package's own check run passes",
+              "A local Makefile target runs the same check"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": ".github/workflows/test.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript/.github/workflows/test.yml:519-540 adds a check-docs job that runs `node .github/scripts/api-reference.mjs --check` (line 537). The script prints `\u003cid\u003e: no doc comment` for each undocumented public name or member (api-reference.mjs:868) and exits 1 (lines 873-876). The result job at test.yml:545-547 now lists check-docs in needs, so it fails. ci.yml:10-18 calls test.yml on pull_request with default full scope, so check-docs is not skipped. The negative check in the verification shows the named output (`xcl-lang.Config.close: no doc comment`). Branch protection is not in the repo, so whether result is a required check cannot be confirmed from these files; the workflow's own comment at test.yml:542-543 says result is the check to require."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "No CI run of this change exists (verification results say it is not pushed), so no check-run evidence can be read from the files. The local evidence is that `make check-docs` exits 0, with 13 tool tests passing, and that the job runs the same two commands (test.yml:537 and :540). That shows the commands pass on this tree, but not that the package's check run passes in CI. The criterion can be met once the change is pushed and the check-docs job reports success."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "xcl-typescript/Makefile:41-46 defines a check-docs target that runs `node .github/scripts/api-reference.mjs --check` and `node --test .github/scripts/api-reference.test.mjs`, the same two commands as the test.yml check-docs job. The target is also declared .PHONY at Makefile:48."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-15T11:15:59Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "c1d42031-5daf-4359-a904-7a06e38af506",
+            "title": "Run the doc comment check in CI",
+            "criteria": [
+              "A pull request with an undocumented public method fails its required checks, naming the method",
+              "The package's own check run passes",
+              "A local Makefile target runs the same check"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": ".github/workflows/test.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript/.github/workflows/test.yml:519-540 adds a check-docs job that runs `node .github/scripts/api-reference.mjs --check`. Lines 545-547 make the result job need check-docs, and result is the required check (`test / result` per the ruleset). The check's failure message names the method: the negative run reported `xcl-lang.Config.close: no doc comment` with exit 1. ci.yml calls test.yml on pull requests, so the job is reported as `test / Check the doc comments`."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "The reported CI run on pull request #4 (head 3c15ecb) shows `test / Check the doc comments` passing in 23s (https://github.com/jumppad-labs/xcl-typescript/actions/runs/43707969065/job/132793094058). The package-level `make check-docs` also exits 0 with 13 tool tests passing. I could not re-query GitHub from here, so this rests on the reported result. The job's steps at test.yml:524-540 are the same commands the check ran."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "xcl-typescript/Makefile:41-46 defines `check-docs`, which runs `node .github/scripts/api-reference.mjs --check` and `node --test .github/scripts/api-reference.test.mjs`, the same two commands as the CI job. Line 48 lists it in .PHONY. Caveat: the Makefile is not in the goal's listed files (only .github/workflows/test.yml). Commit 3c15ecb changed it, so the criterion is met but the scope rule was not followed for this file."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 2,
+      "state": "accepted"
+    },
+    {
+      "item": "8798e4d2-8337-4782-8b82-397a83e7dad1",
+      "title": "Publish the reference with each release",
+      "checks": [
+        {
+          "at": "2026-11-15T11:17:52Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "8798e4d2-8337-4782-8b82-397a83e7dad1",
+            "title": "Publish the reference with each release",
+            "criteria": [
+              "A release attaches reference data whose version is the released version to the GitHub release",
+              "A failure generating the reference stops the release before anything reaches npm",
+              "Once the GitHub release exists, the website is dispatched with the tag"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": ".github/workflows/release.yml"
+                },
+                {
+                  "repo": "xcl-typescript",
+                  "path": "publish.needs"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "In xcl-typescript/.github/workflows/release.yml, the reference job (lines 87-115) writes xcl-lang-$VERSION-reference.json, with VERSION taken from settings' tag-derived version. The github-release job (lines 628-634) downloads the reference artifact and runs `gh release upload \"$TAG\" ... --clobber xcl-lang-*-reference.json`. The file's version field comes from package.json, which the reference job sets with `npm pkg set version=\"$VERSION\"` (line 106). api-reference.mjs:99 and :839 read that version into the data, so the attached file's version is the released version."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "release.yml line 399 changes publish to `needs: [settings, verify, verify-musl, reference]` (diff hunk at lines 45-50). The publish job holds both the npm publish steps (lines 424-447). The reference job runs `node .github/scripts/api-reference.mjs --check` (line 109). api-reference.mjs main() (lines 873-876) returns exit 1 when problems exist, and it writes the data file only after that check (lines 878-881). A failed reference job therefore skips publish, and no npm step runs."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "The new dispatch-website job (release.yml lines 638-656) has `needs: [settings, github-release]`. The github-release job (line 599) creates the GitHub release with `gh release create \"$TAG\"` and then attaches the reference. The dispatch step runs `gh api repos/jumppad-labs/xcl-website/dispatches -f event_type=xcl-typescript-release -f 'client_payload[tag]='\"$TAG\"`, so the website receives the tag only after the release exists."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "0bca4a4a-6968-4ada-9d0f-32a9b3beff8b",
+      "title": "Load the TypeScript reference data into the site",
+      "checks": [
+        {
+          "at": "2026-11-15T11:20:08Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "0bca4a4a-6968-4ada-9d0f-32a9b3beff8b",
+            "title": "Load the TypeScript reference data into the site",
+            "criteria": [
+              "A build fetches the pinned release's data and keeps it out of git",
+              "A build fails with a clear message when the data is missing or its version differs from the pin",
+              "Setting the development override uses a local file instead of downloading",
+              "The site's deployment workflow is unchanged"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "xcl-typescript-ref.txt"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "scripts/fetch-python-reference.mjs"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "scripts/fetch-reference.mjs"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/generated/typescript-reference.json"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "package.json"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "README.md"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "scripts/fetch-reference.mjs:180-185 reads the pin from xcl-typescript-ref.txt (contains v0.1.1) and builds the URL https://github.com/jumppad-labs/xcl-typescript/releases/download/\u003ctag\u003e/xcl-lang-\u003cversion\u003e-reference.json, then writes it to src/generated/typescript-reference.json (lines 166, 156, 208). xcl-website/.gitignore:4 contains src/generated/, so the data stays out of git. package.json:11 wires prebuild to npm run reference. The pinned v0.1.1 release has no asset yet (the 404 in the verification run), but the code path that fetches the pinned release is correct."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "scripts/fetch-reference.mjs:75-77 fails when data.version differs from the pin, with the message '\u003curl\u003e describes version X, but xcl-typescript-ref.txt pins Y'. Lines 64-66 fail on a non-OK HTTP response with a message naming the URL, status and the override variable. Lines 52-54 reject a malformed pin, lines 45 and 62 cover unreadable override and network errors, and lines 199-203 cover non-JSON responses. The stubbed 0.0.9 run in the verification results confirms the version-mismatch message and exit 1."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "scripts/fetch-reference.mjs:40-49: when process.env.XCL_TYPESCRIPT_REFERENCE is set, the script copies that local file to src/generated/typescript-reference.json, logs 'typescript reference: using \u003cpath\u003e' and returns before any fetch call. The verification run with the override set exits 0 and prints 'using \u003cpath\u003e'."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "The xcl-website diff contains no .github/workflows/deploy.yml hunk, and xcl-website.status lists no change to that file. The verification command 'git diff --quiet HEAD -- .github/workflows/deploy.yml' reports it unchanged. Grep of deploy.yml for fetch/reference finds nothing, so the workflow still just runs the build, which triggers prebuild."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "2465d985-4f45-4cce-8e53-79c0d11c4a91",
+      "title": "Render the TypeScript reference page",
+      "checks": [
+        {
+          "at": "2026-11-15T11:23:48Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "2465d985-4f45-4cce-8e53-79c0d11c4a91",
+            "title": "Render the TypeScript reference page",
+            "criteria": [
+              "The built page shows the site's navigation and footer",
+              "Every entry in the data has an anchored entry on the page showing its signature and description, and its parameters, return value and errors where documented",
+              "Each overload of a name is shown",
+              "The version shown equals the data's version",
+              "The Python reference is unchanged"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/reference/ReferencePage.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/reference/python.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/reference/typescript.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/lib/typescriptReference.ts"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/reference/Entry.astro"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "Built page dist/reference/typescript/index.html has the site header nav at line 12 (nav class sticky top-0 z-50) and the site footer at line 405 (footer class bg-bg-surface). src/layouts/Shell.astro lines 4-5 and 28-30 import and render Nav and Footer, and typescript.astro reaches them through ReferencePage.astro lines 22-23, which wraps Shell."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "src/components/reference/Entry.astro lines 14-26 render the id anchor (id={entry.id}), the signature (line 22), the description (line 24) and the shared Fields component for parameters, returns and raises. src/components/reference/Fields.astro lines 14-58 render the Parameters, Returns and Raises lists. Members recurse through Astro.self (Entry.astro line 44), so members get the same treatment. The verification script reports 0 of 654 entries and members missing an id anchor, and 135 Parameters, 103 Returns and 37 Raises lists. Spot-check of the built page: line 37 has id=\"xcl-lang.Config.find\" and the signature find(address: string)."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "Entry.astro lines 28-40 map every entry.overloads item to a div.reference-overload with its own signature (line 32), description and Fields. The data has 12 overloads arrays (ts-ref.json lines 636, 730 and others). The built page has 23 class=\"reference-overload\" occurrences (lines 37, 55, 56, 60, 64, 66), matching the 23 counted in the data. The find method on the built page at line 37 shows both overloads, find\u003cT extends object\u003e(...) and find(address: string). global.css lines 217-222 separate successive overloads."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "The data's version is \"0.0.0-dev\" (ts-ref.json line 5). The built page shows \"version 0.0.0-dev\" at lines 1 and 14. ReferencePage.astro line 25 builds the badge from reference.version and line 20 builds the meta description from the same field."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "src/pages/reference/python.astro now delegates to ReferencePage with the same heading (Python reference) and the same sub line. The Shell title and description are built the same way (ReferencePage.astro lines 20 and 22). Entry.astro's Fields output has the same markup as the old inline dl block. The verification compared the saved Python page before and after the change and found it identical once the hashed stylesheet name is normalised and inter-tag whitespace is collapsed. The new global.css rule (lines 217-222) only matches .reference-overload, which Python data does not use. Caveat, not a verdict: the diff also changes src/lib/pythonReference.ts, src/lib/reference.ts, src/components/reference/Fields.astro and src/styles/global.css, which are outside this goal's listed scope."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "afcf33ce-1c61-42ec-bb44-2f4daa9791a0",
+      "title": "Add TypeScript to the Reference menu and TsRef links",
+      "checks": [
+        {
+          "at": "2026-11-15T11:25:21Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "afcf33ce-1c61-42ec-bb44-2f4daa9791a0",
+            "title": "Add TypeScript to the Reference menu and TsRef links",
+            "criteria": [
+              "The Reference menu opens the TypeScript reference as well as the Python one",
+              "A `TsRef` link goes to the named entry",
+              "A name not in the reference fails a strict build and only warns otherwise"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/Nav.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/TsRef.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "console.warn"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-website/src/components/Nav.astro:49-54 Reference menu children are now [Python /reference/python/, TypeScript /reference/typescript/] (diff hunk @@ -47,7 +47,10 @@ in .spektacular/tmp/.../goal-check/xcl-website.diff). The target page xcl-website/src/pages/reference/typescript.astro exists and renders ReferencePage with the TypeScript reference. Build verification shows dist/index.html containing href=\"/reference/typescript/\" labelled TypeScript."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "xcl-website/src/components/TsRef.astro:26 renders a link to `/reference/typescript/#${name}` when hasEntry(name) is true. The anchor target exists: xcl-website/src/components/reference/Entry.astro:14 sets `id={entry.id}` on each entry, and the page at src/pages/reference/typescript.astro uses ReferencePage. Verification shows `\u003cTsRef name=\"xcl-lang.Config.apply\" /\u003e` rendered as \u003ca href=\"/reference/typescript/#xcl-lang.Config.apply\"\u003e. I did not confirm entryIds produces dotted full names from the file read alone, but the verification output shows the known name resolves and the link href matches the anchor scheme."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "xcl-website/src/components/TsRef.astro:18-24: an unknown name logs console.warn(\"TsRef: the TypeScript reference has no entry named ...\") and only throws when process.env.XCL_REFERENCE_STRICT === \"1\" (line 20-21). Verification: the default build exits 0 with the warning logged, and the XCL_REFERENCE_STRICT=1 build exits 1 with the same error. The unknown name renders as \u003ccode\u003e (TsRef.astro:26)."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "21ef54ec-b8a2-4b04-a031-80e95096b556",
+      "title": "Extend the pin bump workflow to TypeScript",
+      "checks": [
+        {
+          "at": "2026-11-15T11:26:58Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "21ef54ec-b8a2-4b04-a031-80e95096b556",
+            "title": "Extend the pin bump workflow to TypeScript",
+            "criteria": [
+              "A dispatched TypeScript release moves the TypeScript pin and pushes to main only after the site builds",
+              "A build failure leaves the pin and site unchanged",
+              "A dispatch for a version already pinned or older does nothing",
+              "A Python release still moves only the Python pin"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": ".github/workflows/reference-bump.yml"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "xcl-python-ref.txt"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "xcl-typescript-ref.txt"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-website/.github/workflows/reference-bump.yml:21 adds xcl-typescript-release to repository_dispatch types. The 'Choose the package' step (lines 55-59) maps xcl-typescript-release to package=typescript, so the pin becomes xcl-typescript-ref.txt (line 69). 'Write the pin' (lines 91-104) writes the tag to \"$PIN\". 'Build the site at the new pin' (lines 116-120, npm run build) runs after it, and 'Push the pin' (lines 122-136, git push origin main) runs last. package.json:11 has \"prebuild\": \"npm run reference\", and package.json:8 maps reference to scripts/fetch-reference.mjs, which reads xcl-typescript-ref.txt (scripts/fetch-reference.mjs:24-25). So the build fetches the new TypeScript data before the push."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "In reference-bump.yml the build step (lines 116-120) has no continue-on-error, and the push step (lines 122-136) has no if: override, so it runs only when every earlier step succeeds. A failing build fails the job before 'Push the pin' runs, so nothing reaches main. The pin file is written only on the working copy and is never committed or pushed. The git status in the diff shows only the workflow file changed, and the pin files xcl-python-ref.txt and xcl-typescript-ref.txt are not in xcl-website.diff or xcl-website.status, so they stay at their committed values."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "reference-bump.yml lines 96-102: current is read from the pin, newest is the sort -V maximum of current and TAG, and if newest equals current the step prints 'main pins ... nothing to do', sets changed=false and exits 0. Every later step that writes or pushes is gated on steps.pin.outputs.changed == 'true' (lines 107, 113, 117, 123), so an already-pinned or older tag makes no change and no push. The header comment at lines 15-16 documents this. The verification run of TAG=v0.1.1 and TAG=v0.1.0 with the TypeScript pin at v0.1.1 gave changed=false."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "reference-bump.yml:56 maps xcl-python-release to package=python, and line 69 sets pin=xcl-python-ref.txt. The pin write (line 103), the commit (line 135) and the git add (line 134) all use the chosen $PIN and $PACKAGE. The Python event therefore moves only xcl-python-ref.txt, which the diff leaves unchanged. The verification run with EVENT=xcl-python-release TAG=v0.16.0 gave pin=xcl-python-ref.txt, python v0.16.0, typescript v0.1.1 unchanged."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "b4e67d3f-5e8b-4ea3-a0e9-712c3c1b1d22",
+      "title": "Add the checked example project",
+      "checks": [
+        {
+          "at": "2026-11-15T11:30:18Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "b4e67d3f-5e8b-4ea3-a0e9-712c3c1b1d22",
+            "title": "Add the checked example project",
+            "criteria": [
+              "The project compiles under strict settings against the pinned `xcl-lang`, with no engine package installed",
+              "A type error fails the check, naming the file and line",
+              "A page can show a file, or a named region of it, in the site's normal code frame",
+              "A missing file or region fails the build",
+              "The site's own type check does not read the example project"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "typescript-examples/package.json"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "typescript-examples/tsconfig.json"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "scripts/check-typescript-examples.mjs"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/TsExample.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "astro-expressive-code/components"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "tsconfig.json"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "package.json"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "README.md"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "typescript-examples/package.json pins typescript 5.9.3 and @types/node 22.20.5. typescript-examples/tsconfig.json sets \"strict\": true. xcl-website/xcl-typescript-ref.txt holds v0.1.1. scripts/check-typescript-examples.mjs:33 installs xcl-lang@0.1.1 with --omit=optional and then runs tsc -p tsconfig.json (line 41). On disk, typescript-examples/node_modules/xcl-lang/package.json reports version 0.1.1, and typescript-examples/node_modules/@jumppad-labs does not exist. The engine packages are only optionalDependencies of xcl-lang, so they are skipped. Scope note: the diff also changes PyRef.astro, TsRef.astro, Makefile and .gitignore, which are not in this item's listed files. The criterion itself is still met."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "The check runs tsc with stdio inherited (scripts/check-typescript-examples.mjs:19 and :41), so tsc prints file(line,col) for each error. Any failure exits 1 through the catch at line 42-44. The recorded run shows typescript-examples/index/broken.ts(2,7) error TS2322, which names the file and line."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "src/components/TsExample.astro takes file, optional region and optional title props (lines 10-16). It loads typescript-examples/**/*.ts via import.meta.glob with ?raw (lines 18-22). For a region it slices the lines between '// #region \u003cname\u003e' and the matching '// #endregion' (lines 33-54), strips marker lines (line 56) and dedents the result. It renders \u003cCode code lang=\"ts\" title\u003e from astro-expressive-code/components (lines 8 and 64). The package exports './components' (node_modules/astro-expressive-code/package.json:32). The recorded build shows region and whole-file frames with no marker text."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "TsExample.astro:26-28 throws 'TsExample on \u003cpath\u003e: there is no typescript-examples/\u003cfile\u003e' when the file is missing. Lines 35-37 throw 'has no region' when the region start marker is absent, and lines 50-52 throw when the region has no #endregion. A throw in an Astro component fails the build. The recorded probe builds with index/nope.ts and region=nosuch both exited 1 with those messages."
+            },
+            {
+              "criterion": 5,
+              "verdict": "met",
+              "evidence": "xcl-website/tsconfig.json extends astro/tsconfigs/strict and sets \"exclude\": [\"typescript-examples\", \"dist\"] (lines 3-6). The child exclude replaces the base config's exclude, so the example project is not checked by the site's tsconfig. TsExample reads the example sources as raw strings through import.meta.glob and does not import them as modules. The recorded astro check output never mentions typescript-examples. Scope note: tsconfig.json and package.json are in the listed files; the PyRef.astro and TsRef.astro edits (process declarations) are outside them."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "5d0e51a0-c7c2-4b6c-b0f3-b95fc310d2b4",
+      "title": "Add the example check workflow",
+      "checks": [
+        {
+          "at": "2026-11-15T11:31:54Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "5d0e51a0-c7c2-4b6c-b0f3-b95fc310d2b4",
+            "title": "Add the example check workflow",
+            "criteria": [
+              "A tab that stops compiling fails the workflow, naming the file and line",
+              "An unknown `TsRef` name fails the workflow",
+              "The workflow runs on every push to main, including the release bot's",
+              "The deployment and the pin bump do not run the example compile"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": ".github/workflows/typescript-examples.yml"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-website/.github/workflows/typescript-examples.yml:37-38 runs `npm run check:typescript`; package.json:15 maps it to scripts/check-typescript-examples.mjs, which runs tsc with stdio inherited (line 19) so tsc's `file(line,col): error` output reaches the job log, and any tsc failure is caught and exits 1 (lines 41-44). Local run with a typo.ts showed exit 1 and `index/typo.ts(3,14): error TS2551`, per the verification results."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "typescript-examples.yml:40-44 sets XCL_REFERENCE_STRICT=1 and runs `npm run build`; src/components/TsRef.astro:23 makes an unknown name a failure when that variable is \"1\". Local strict build with a bad TsRef name exited 1 with 'TsRef: the TypeScript reference has no entry named xcl-lang.Config.aply'."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "typescript-examples.yml:16-17 has `push: branches: [main]` with no paths filter, so every push to main triggers it. reference-bump.yml:9-13 and 122-136 push the pin with the release App token, which the header notes starts push workflows, so the bot's push also triggers this workflow."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "deploy.yml (lines 1-58) contains only checkout, setup-node, npm ci, configure-pages, build and upload/deploy steps, with no check:typescript call. reference-bump.yml (lines 106-136) runs npm ci and `npm run build` but not check:typescript; grep for check:typescript across both files found no match. The bump's build does not run the example compile."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "5d282308-4de2-4e6b-b666-63d6649a06e0",
+      "title": "Add TypeScript tabs to the language pages",
+      "checks": [
+        {
+          "at": "2026-11-15T13:33:53Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "5d282308-4de2-4e6b-b666-63d6649a06e0",
+            "title": "Add TypeScript tabs to the language pages",
+            "criteria": [
+              "Each of the 21 boxes on these pages has a TypeScript panel",
+              "Every panel's code compiles in the example check"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/attributes-and-blocks.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/entities.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/functions.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/modules.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/references.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/variables-and-outputs.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "Of the 21 boxes, 18 have a TypeScript slot. Three do not. references.mdx:70-110 has one CodeTabs with only go and python slots, and no TsExample. attributes-and-blocks.mdx has no TypeScript panel in the 'Object values' box (lines 422-457, go and python only) or in the 'Put together' box (lines 596-634, go and python only). Adding them needs a TsExample for each, and the examples must be written under typescript-examples/language/."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "The 18 TypeScript panels that exist are wired through TsExample to files under typescript-examples/language/ (e.g. attributes-and-blocks.mdx:59, 106, 168, 279, 351, 401, 529, 575, 696). The recorded `npm run check:typescript` run (tsc strict over typescript-examples/, xcl-lang 0.1.1) exited 0. I did not re-run the check. The criterion concerns the panels that exist, and all of them are covered by that check."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-15T13:34:59Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "5d282308-4de2-4e6b-b666-63d6649a06e0",
+            "title": "Add TypeScript tabs to the language pages",
+            "criteria": [
+              "Each of the 21 boxes on these pages has a TypeScript panel",
+              "Every panel's code compiles in the example check"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/attributes-and-blocks.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/entities.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/functions.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/modules.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/references.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/variables-and-outputs.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "impossible",
+              "evidence": "Only 18 of the 21 boxes have a TypeScript panel. The staged diff (.spektacular/tmp/.../goal-check/xcl-website.diff) adds 9 panels to attributes-and-blocks.mdx, 4 to entities.mdx, 2 to functions.mdx, 1 to modules.mdx and 2 to variables-and-outputs.mdx, and none to references.mdx. Three boxes have no panel: attributes-and-blocks.mdx 'Object values' (lines 406-457, the Python example is a dataclass with xcl.field(block=False) holding an Endpoint object, an object-valued attribute), 'Put together' (around line 593-634, the Go and Python tabs only), and references.mdx's only box (lines 70-110, a field typed as a referenced entity via xcl.field(block=False)). The xcl-typescript TypeSpec in src/decorators.ts:20 is 'StringConstructor | NumberConstructor | BooleanConstructor | Int | Any | readonly [TypeSpec] | { readonly map: TypeSpec }', with no object-with-declared-fields or entity form, so these boxes cannot be shown faithfully with the pinned xcl-lang 0.1.1. Adding them would need a change in xcl-typescript, which is outside this item's scope. The 'Any' type exists but would not express declared object fields, so it is not a faithful substitute."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "All 18 panels point at files under xcl-website/typescript-examples/language/ (e.g. entities/labels.ts, functions/clash.ts). typescript-examples/tsconfig.json:13 includes \"**/*.ts\" with strict: true, so these files are compiled. scripts/check-typescript-examples.mjs:40-41 installs the pinned xcl-lang and runs tsc -p tsconfig.json, exiting 1 on failure. The supplied verification result shows npm run check:typescript exit 0 against xcl-lang 0.1.1. I could not re-run it (read-only), so this rests on the supplied result plus the config showing the language examples are in the compiled set."
+            }
+          ],
+          "decision": "impossible",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [
+        {
+          "at": "2026-11-15T13:34:59Z",
+          "round": 1,
+          "decision": "accept",
+          "reason": "User decision 2026-11-15: the three boxes needing object-valued attributes and entity-typed fields (attributes-and-blocks Object values and Put together, references) wait for that feature in xcl-typescript, as a separate spec and release; the rest of this spec carries on."
+        }
+      ],
+      "attempts": 2,
+      "state": "accepted_shortfall"
+    },
+    {
+      "item": "c6dd19e2-1887-46fc-af7b-635fc509e68d",
+      "title": "Add TypeScript tabs to the operations guides",
+      "checks": [
+        {
+          "at": "2026-11-15T13:37:19Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "c6dd19e2-1887-46fc-af7b-635fc509e68d",
+            "title": "Add TypeScript tabs to the operations guides",
+            "criteria": [
+              "Each of the 30 boxes on these pages has a TypeScript panel holding code or a statement of no equivalent",
+              "Every panel's code compiles in the example check",
+              "Each statement of no equivalent is true of the released package"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/events.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/diff.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/problems.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/sensitive-values.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/state-masking.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/plugin-logging.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/plugin-template.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "30 CodeTabs boxes across the seven pages (diff 8, events 7, problems 5, sensitive-values 3, state-masking 2, plugin-logging 2, plugin-template 3), each with one slot=\"typescript\" div (grep of src/pages/*.mdx). 29 of those panels hold \u003cTsExample\u003e pointing at an existing typescript-examples/\u003cpage\u003e/*.ts file, and the regions named (e.g. state-masking/encrypt.ts region show at lines 6-16, sensitive-values/lookup.ts region show) exist as '// #region' markers (grep). The 30th box, state-masking.mdx:486-490, is a statement of no equivalent (\"Writing your own masker is not available from TypeScript...\"). src/components/TsExample.astro throws at build time on a missing file or region, so the rendered panels are real code. Scope diff touches only the seven named pages and no CodeTabs.astro change is staged."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "scripts/check-typescript-examples.mjs runs tsc -p tsconfig.json over typescript-examples/ with tsconfig include \"**/*.ts\" (excluding node_modules) and strict: true, against the installed xcl-lang release, so every example file the panels show is in the compile set. The verification line reports exit 0 for npm run check:typescript. I could not re-run the check (read-only), so this rests on that exit code plus the tsconfig scope. The panels show subsets of these files via TsExample regions, which the component extracts verbatim from the compiled source."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "The one statement of no equivalent, state-masking.mdx:489 (\"Writing your own masker is not available from TypeScript: each Mask names one of the masks the engine runs\"), is true of the released package. The released xcl-lang 0.1.1 at typescript-examples/node_modules/xcl-lang/dist/mask.d.ts exports only aes256gcm, hmacSha256, redact and omit, and the Mask interface has no custom constructor. internal/core/xcl/core/v1/core_pb.d.ts:478 defines the Mask oneof with only the cases aes256gcmKey, hmacSha256Key, redact and omit, so the engine cannot take a custom mask. The PARITY.md link exists in xcl-typescript and maps the four masks. Other TS-panel claims of absence were also checked: 'Node has no slog' (events.mdx logger panel) is true, and 'a Diff built by hand ... throws TypeError' (diff.mdx print panel) matches the printDiff doc in xcl-typescript/src/print.ts:82-92 and dist print.d.ts:51."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "e398e58b-1c67-4d68-913e-3cce54d21f91",
+      "title": "Add TypeScript tabs to the registry pages",
+      "checks": [
+        {
+          "at": "2026-11-15T13:38:51Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "e398e58b-1c67-4d68-913e-3cce54d21f91",
+            "title": "Add TypeScript tabs to the registry pages",
+            "criteria": [
+              "Each of the 15 boxes on these pages has a TypeScript panel holding code or a statement of no equivalent",
+              "Every panel's code compiles in the example check"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/registries.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/github-registry.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "Both pages have 15 CodeTabs blocks: registries.mdx at lines 37, 96, 206, 249, 308, 389, 432, 503, 578 (9) and github-registry.mdx at lines 30, 85, 179, 225, 278, 329 (6). Each has a \u003cdiv slot=\"typescript\"\u003e panel: registries.mdx lines 70-74, 154-158, 223-227, 288-292, 341-345, 414-420, 455-459, 559-563, 612-616; github-registry.mdx lines 63-67, 112-123, 205-209, 244-248, 293-297, 362-371. The two statements of no equivalent are registries.mdx lines 559-563 and 612-616 ('Writing your own registry is not available from TypeScript...'). The remaining 13 panels use TsExample, and the diff in .spektacular/tmp/.../goal-check/xcl-website.diff adds the same panels."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "All 13 TsExample references resolve to files in xcl-website/typescript-examples/ (registries/ and github-registry/ subfolders; untracked in xcl-website.status). tsconfig.json has strict true and include **/*.ts, so every example file is compiled. scripts/check-typescript-examples.mjs installs the pinned xcl-lang (xcl-typescript-ref.txt holds v0.1.1) and runs tsc -p tsconfig.json; the verification log shows npm run check:typescript exit 0. The APIs used (setup, EngineExitedError, PluginNotFoundError, PluginVerificationError, registerPlugin, cacheDir, trustedKeys, pluginPattern) exist in xcl-typescript/src (config.ts, errors.ts, registry.ts). I could not re-run tsc against 0.1.1 read-only, so this verdict relies on the logged exit 0. Build exit 0 also confirms every file and region the panels name exists."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "f358430c-0fad-4bf7-aa03-91280497c245",
+      "title": "Add TypeScript tabs to the configuration text page",
+      "checks": [
+        {
+          "at": "2026-11-15T13:40:26Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "f358430c-0fad-4bf7-aa03-91280497c245",
+            "title": "Add TypeScript tabs to the configuration text page",
+            "criteria": [
+              "Each of the 18 boxes on this page has a TypeScript panel holding code or a statement of no equivalent",
+              "Every panel's code compiles in the example check"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/configuration-text.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "not_met",
+              "evidence": "The MDX source has 18 CodeTabs boxes, each with a \u003cdiv slot=\"typescript\"\u003e panel (src/pages/configuration-text.mdx lines 66, 115, 160, 212, 242, 279, 311, 387, 474, 531, 583, 648, 704, 774, 880, 935, 1097 and the 18th at line 1097 block; the diff adds one per box). Each panel holds a TsExample of a real file or a statement, so the source-level panels exist. But src/components/CodeTabs.astro (lines 42-74, unchanged in xcl-website.diff) has only a go slot and a python slot, so the typescript slot is never rendered and no TypeScript panel reaches the built page. The verification run needed a temporary slot edit to make the panels appear, which confirms this. The missing piece is a typescript slot and tab in src/components/CodeTabs.astro, which is outside this item's file list, so the criterion cannot be met as the page ships today within this item's scope."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "typescript-examples/tsconfig.json:13 includes \"**/*.ts\" with strict true, so all 18 configuration-text examples plus setup.ts and database.ts are compiled. scripts/check-typescript-examples.mjs:41 runs tsc -p tsconfig.json and fails on any error; the reported run exited 0 against xcl-lang 0.1.1. Each of the 18 files has a '// #region show' / '// #endregion' pair (grep count 18 files), so every TsExample region the MDX names exists. No @ts-ignore, @ts-expect-error or any-typed escape hatches were found in typescript-examples/configuration-text. Spot check typescript-examples/configuration-text/entity-tokens.ts:27-31 is real xcl-lang API use."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-15T13:41:23Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "f358430c-0fad-4bf7-aa03-91280497c245",
+            "title": "Add TypeScript tabs to the configuration text page",
+            "criteria": [
+              "Each of the 18 boxes on this page has a TypeScript panel holding code or a statement of no equivalent",
+              "Every panel's code compiles in the example check"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/configuration-text.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "src/pages/configuration-text.mdx has 18 \u003cCodeTabs\u003e blocks (opening lines 37, 98, 130, 186, 227, 264, 294, 368, 433, 505, 555, 613, 671, 727, 853, 904, 964, 1062), and each has a \u003cdiv slot=\"typescript\"\u003e panel (lines 66, 115, 160, 212, 242, 279, 311, 385, 474, 531, 583, 648, 704, 774, 880, 935, 1027, 1097). Each panel holds either a \u003cTsExample\u003e pointing at a file under typescript-examples/configuration-text/ with region=\"show\", or prose. The entity-tokens panel (lines 1097-1103) is a statement of no equivalent: it says TypeScript has no public savedEntityTokens and no highlight.Tokenize. The diff (xcl-website.diff) adds a typescript slot to each of the 18 boxes. Every referenced file exists in the status list, and each has exactly one #region show / #endregion pair (grep: 36 marker lines across 18 files)."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "typescript-examples/tsconfig.json has include [\"**/*.ts\"] with strict true and exclude only node_modules, so every configuration-text/*.ts example is compiled by the check. scripts/check-typescript-examples.mjs runs tsc -p tsconfig.json after installing the pinned xcl-lang. Each TsExample shows a slice of a file that tsc compiles, and the shared setup.ts and database.ts are compiled too. The supplied verification shows npm run check:typescript exit 0. I did not run it myself, so this verdict rests on that result plus the config showing full coverage."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 2,
+      "state": "accepted"
+    },
+    {
+      "item": "9ff5e5b2-e406-4f8b-8a2c-c42ff073ada4",
+      "title": "Add TypeScript tabs to the example programs and home page",
+      "checks": [
+        {
+          "at": "2026-11-15T13:43:12Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "9ff5e5b2-e406-4f8b-8a2c-c42ff073ada4",
+            "title": "Add TypeScript tabs to the example programs and home page",
+            "criteria": [
+              "Each of the 23 boxes on these pages has a TypeScript panel holding code or a statement of no equivalent",
+              "Every panel's code compiles in the example check",
+              "The home page's install box shows `npm install xcl-lang`"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/examples/configuration-only.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/examples/plugins.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/index.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "The three pages hold 23 CodeTabs boxes: configuration-only 8, plugins 12, index 3 (grep of \u003cCodeTabs\u003e in src/pages). Each has a slot=\"typescript\" panel in the staged diff, /home/nicj/code/github.com/jumppad-labs/xcl/.spektacular/tmp/20261110084722-9e301981-typescript-sdk-reference/goal-check/xcl-website.diff. configuration-only: 8 TsExample or statement panels (diff hunks at lines 246, 332, 611, 680, 735, 894, 1010, 1049). plugins: 12 panels, including the statement for the new_config box at diff line 144 (\"A TypeScript program has no in-process plugins...\"). index: 3 panels, the npm fence at diff line 292, plus TsExample show regions in index/resources.ts and index/read-back.ts. Every TsExample file and region resolves to an existing file and #region marker in typescript-examples/examples/ and typescript-examples/index/."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "scripts/check-typescript-examples.mjs runs tsc -p tsconfig.json, and typescript-examples/tsconfig.json has strict:true with include \"**/*.ts\" (node_modules excluded), so every panel source file is type-checked. The verification run of npm run check:typescript exited 0. Every region named by a panel exists (for example, plugins/main.ts has dispatch through explain-plugin-load; configuration-only/routes.test.ts has every-path and unknown-service). Note for the reviewer, outside this criterion: the diff also deletes typescript-examples/index/hello.ts, which is not among the three files the scope lists."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "The Install section of src/pages/index.mdx (lines 29-75, a CodeTabs box) has a typescript panel at diff lines 289-302 that contains a sh fence with `npm install xcl-lang`. The hero's InstallBlock (index.mdx line 24) still shows `go get github.com/jumppad-labs/xcl`; this criterion was read as meaning the Install section box, which is the one that holds the tabs. The dist/index.html check in the verification results confirms the string appears in the build."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "10dcd52e-b895-4647-bd0d-624b3b6ec7d8",
+      "title": "Offer TypeScript in every code box",
+      "checks": [
+        {
+          "at": "2026-11-20T10:55:57Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "10dcd52e-b895-4647-bd0d-624b3b6ec7d8",
+            "title": "Offer TypeScript in every code box",
+            "criteria": [
+              "Every box shows a TypeScript tab beside Go and Python",
+              "Choosing TypeScript switches every box on the page, and the choice survives moving page and reloading",
+              "With no stored choice the page first shows Go, and with Python stored it first shows Python, with no flash of another language",
+              "A box missing a TypeScript panel fails the build, naming the page"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/CodeTabs.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/Head.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/layouts/Shell.astro"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "src/components/CodeTabs.astro:44-48 adds { key: \"typescript\", label: \"TypeScript\" } to the languages array, and the map at lines 61-73 renders one role=\"tab\" button per entry with data-lang-choice. Panel for the slot is at lines 91-98 (data-lang-panel=\"typescript\"). The build output reported 107 data-lang-choice tabs, matching the 107 go/python/typescript panels."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "Choice handling is in src/layouts/Shell.astro:68-122. current() (lines 73-76) accepts 'typescript', choose() (lines 87-97) sets root.dataset.lang and localStorage 'xcl-lang', and the CSS in CodeTabs.astro:103-112 and 164-166 shows the TypeScript panel and tab page-wide. Persistence across pages is through the localStorage read in Head.astro:19-26. The headless Chrome run reported 11/11 TypeScript panels after clicking, 18/18 on a new page, and the same after reload."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "Head.astro:19-26 is an is:inline script in \u003chead\u003e that sets document.documentElement.dataset.lang to 'go' by default and to the stored value when it is 'python' or 'typescript', before body paint. CodeTabs.astro:103-112 hides non-selected panels from that attribute, and the selected-tab style at lines 164-166 follows it, so the first frame has no flash. The headless run reported first-frame 'go' with no stored choice and first-frame 'python' after Python was stored."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "CodeTabs.astro:45-49 throws when !Astro.slots.has(\"typescript\"), with the message 'CodeTabs on ${Astro.url.pathname} has no typescript panel: give the box a \u003cdiv slot=\"typescript\"\u003e.'. The guard run removed the panel from src/pages/language/references.mdx, and the build exited 1 with that message naming /language/references/."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "3bf4942c-2f7c-4eed-ae0b-985fc4631aaf",
+      "title": "Name TypeScript across the site",
+      "checks": [
+        {
+          "at": "2026-11-20T10:59:18Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "3bf4942c-2f7c-4eed-ae0b-985fc4631aaf",
+            "title": "Name TypeScript across the site",
+            "criteria": [
+              "Every page that lists the languages xcl is available from also names TypeScript",
+              "The home page badge and description name TypeScript"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/index.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/Head.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/plugin-logging.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/replacement.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/plugin-template.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/examples/plugins.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/configuration-text.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/index.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/entities.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/language/expressions.mdx"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "Every page in xcl-website/src/pages that lists the languages xcl is available from now names TypeScript. index.mdx:4 and :21 say 'Available for Go, Python and TypeScript.'; index.mdx:252 and :390 say 'Go, Python and TypeScript types'; plugin-template.mdx:28, replacement.mdx:24, plugin-logging.mdx:28 and examples/plugins.mdx:67 say 'from Go, Python and TypeScript applications'; configuration-text.mdx:26 says 'Go, Python and TypeScript write identical text'; language/entities.mdx:297 and language/index.mdx:59 list 'Go, Python or TypeScript'; expressions.mdx adds Record\u003cstring, string\u003e. Head.astro:9 (the fallback description for pages without their own) also says 'Available for Go, Python and TypeScript.' Searches of src (excluding dist) for 'Go and Python', 'Go or Python', 'Python and Go', 'Go, Python', 'Python, Go', 'go implementation' and 'available now' find no remaining availability list naming only Go and Python. The remaining Python-only mentions in pages (e.g. using-xcl-with-python.mdx:94, viper.mdx:273) are a Python guide and a Go-only package note, not lists of the languages xcl is available from."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "The home page src/pages/index.mdx:4 frontmatter description ends 'Available for Go, Python and TypeScript.'; index.mdx:21 Hero sub says 'Available for Go, Python and TypeScript.'; index.mdx:23 Badge text is 'v0.10.0 · Go, Python and TypeScript'. Head.astro:9 fallback description also names TypeScript."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "aa87b1df-ae12-40c3-9dba-fa62c2524f4f",
+      "title": "Write the TypeScript guide",
+      "checks": [
+        {
+          "at": "2026-11-20T11:05:23Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "aa87b1df-ae12-40c3-9dba-fa62c2524f4f",
+            "title": "Write the TypeScript guide",
+            "criteria": [
+              "Following the guide from the top with only its code gives a program that creates a configuration, defines and registers an entity type and a function, uses a Go plugin, applies, keeps state between runs, finds an entity by address and by type, handles a configuration error, cancels an operation, turns on logging, prints an entity and destroys what it applied",
+              "The guide links to the registries, plugins, state and events pages, and each API name links to its reference entry",
+              "The guide has TypeScript code only, with XCL configuration allowed, and meets the wording rules",
+              "Anything planned but not built is marked as not yet supported"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/using-xcl-with-typescript.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "/keys/jumppad-labs-releases.asc"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "decisions/xcl-is-its-own-language.md"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "typescript-examples/guide/program.ts"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "The page's sections map onto program.ts exactly: types (program.ts:22-43, Settings with @Entity/@Attribute/@Meta and Functions with @Func shout), registries (program.ts:46-58, LocalRegistry plus GitHubRegistry registerPlugin of jumppad-labs/xcl-plugin-docker v0.4.1 with trustedKeys), apply (program.ts:60-90, statePath .xcl, prettylog.handler with eventData Processed, signal from AbortController and interruptSignal, ConfigError/CancelledError caught and printed, entityCount), show (program.ts:93-110, load, find by address, findByType, printEntity with includeComputed), destroy (program.ts:112-118), and the command dispatch (program.ts:120-129). The guide's sections in using-xcl-with-typescript.mdx:65-251 and the complete program at line 257 cover all of these. Caveat: the Docker-backed apply path was not executed in verification, so this is judged from the code, which is consistent."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "using-xcl-with-typescript.mdx links the registries page at lines 100 and 243 area (/registries/), the plugins pages at lines 126 and 128 (/github-registry/ and /plugin-template/; index.mdx:326 labels /github-registry/ as Plugins from GitHub), the state page at line 152 (/state-masking/, the only state page on the site), and the events page at line 243 (/events/). API names are TsRef links, for example Config.apply, Config.load, Config.find, Config.findByType, Config.printEntity, ConfigOptions.statePath, ConfigOptions.onEvent, prettylog.handler, events.toLogger, CancelledError, ConfigError and printError. Build uses XCL_REFERENCE_STRICT=1 so unknown names fail. Repeat bare mentions such as `apply` at lines 165-167 and 199 are plain code, not links, though the first mention in each section is linked."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "All code in the page is TypeScript (program.ts and logger.ts via TsExample, lines 102, 124, 142, 162, 180, 241, 251, 257). The other fenced blocks are shell commands (lines 35-41, 114-116, 261-266), tsconfig.json (47-60), XCL configuration (72-90, 190-195) and error output (207-218), which the criterion allows. The page contains no 'superset', 'interpolation', 'Terraform' or 'resource' outside code identifiers (grep of the mdx returned no matches), and it describes XCL as 'a configuration language of its own' at line 21."
+            },
+            {
+              "criterion": 4,
+              "verdict": "met",
+              "evidence": "using-xcl-with-typescript.mdx:127-128 states 'Writing a plugin or a provider in TypeScript is not yet supported; the plugin template starts a new one in Go.' No other planned-but-unbuilt feature is described in the page. The APIs it uses exist in xcl-typescript (Config.setup at src/config.ts:210, events.toLogger order option at src/events.ts:166, prettylog.levelFromEnv at src/prettylog.ts:71)."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "93c63e3f-fb01-43b4-a5b6-b15823d5c45f",
+      "title": "Link the guide from the site",
+      "checks": [
+        {
+          "at": "2026-11-20T11:07:31Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "93c63e3f-fb01-43b4-a5b6-b15823d5c45f",
+            "title": "Link the guide from the site",
+            "criteria": [
+              "The guide appears under Guides beside the Python guide, and the Guides label still opens the same page",
+              "The home page links to the guide and reference outside any language tab",
+              "Every new link opens the right page"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "src/components/Nav.astro"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "src/pages/index.mdx"
+                },
+                {
+                  "repo": "xcl-website",
+                  "path": "README.md"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "Nav.astro:34-36 lists Guides children as \"Events and logging\" (/events/), then \"Using XCL with Python\" (/using-xcl-with-python/), then the new \"Using XCL with TypeScript\" (/using-xcl-with-typescript/). The Guides label is rendered from item.children[0].href (Nav.astro:87), which is still /events/, so it opens the same page as before. The staged diff for Nav.astro adds only the one line (xcl-website.diff lines 127-135)."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "index.mdx:71-77 sits in the Install Section after the \u003c/CodeTabs\u003e closing tag at line 69, so it is outside every language panel. It links [Using XCL with TypeScript](/using-xcl-with-typescript/) and [TypeScript reference](/reference/typescript/). The Section body is prose, not a CodeTabs slot."
+            },
+            {
+              "criterion": 3,
+              "verdict": "met",
+              "evidence": "Target files exist under the xcl-website code root: src/pages/using-xcl-with-typescript.mdx (file route /using-xcl-with-typescript/) and src/pages/reference/typescript.astro (route /reference/typescript/). The Nav entry (Nav.astro:36, 53) and the home page links (index.mdx:74-77) use exactly these paths. The README route table rows (README.md, diff lines 9-10) document the same mapping. The build verification reports both dist pages present and the strict build passing."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "62b2a1ad-5812-4a6d-9920-735ed112094e",
+      "title": "Update the package README's links",
+      "checks": [
+        {
+          "at": "2026-11-20T11:08:44Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "62b2a1ad-5812-4a6d-9920-735ed112094e",
+            "title": "Update the package README's links",
+            "criteria": [
+              "The README links to `/reference/typescript/` and `/using-xcl-with-typescript/`",
+              "The README says the reference follows releases"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [
+                {
+                  "repo": "xcl-typescript",
+                  "path": "README.md"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "README.md:5 links to https://xcl.dev/using-xcl-with-typescript/ and https://xcl.dev/reference/typescript/. README.md:317 and :337 link to https://xcl.dev/reference/typescript/ again. The staged diff xcl-typescript.diff adds these links (hunks at lines 9, 18 and 26)."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "README.md:337 reads: \"Each release also attaches the package's API ... to its GitHub release as `xcl-lang-\u003cversion\u003e-reference.json`, and tells xcl.dev about it, so the [TypeScript reference](https://xcl.dev/reference/typescript/) follows releases: the site moves to the new version once it builds with it.\" The staged diff adds this line at hunk @@ -331,6 +334,8 @@."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "a2e58aad-2d7a-47e8-9f28-cc2f9b84e956",
+      "title": "Link the guide and reference from the xcl README",
+      "checks": [
+        {
+          "at": "2026-11-20T11:10:07Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "a2e58aad-2d7a-47e8-9f28-cc2f9b84e956",
+            "title": "Link the guide and reference from the xcl README",
+            "criteria": [
+              "The xcl README links to the TypeScript reference and guide",
+              "Each link opens the right page"
+            ],
+            "scope": {
+              "repo": "xcl",
+              "files": [
+                {
+                  "repo": "xcl",
+                  "path": "README.md"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "README.md (xcl code root) links to https://xcl.dev/using-xcl-with-typescript/ (guide) and https://xcl.dev/reference/typescript/ (reference) in the Documentation list at lines 228-230, and again in the Other languages section at lines 259-260. The staged diff (xcl.diff hunks at lines 27-29 and 41-42) adds these links."
+            },
+            {
+              "criterion": 2,
+              "verdict": "met",
+              "evidence": "Route mapping in xcl-website: src/pages/using-xcl-with-typescript.mdx (frontmatter title 'Using XCL with TypeScript') maps to /using-xcl-with-typescript/, and src/pages/reference/typescript.astro (heading 'TypeScript reference', reference package from lib/typescriptReference) maps to /reference/typescript/. astro.config.mjs sets site to https://xcl.dev with no base path, so the README URLs resolve to these pages. The guide's own text links to /reference/typescript/, consistent with the reference page. Caveat: the live site returns 503 for both URLs because the website branch is not deployed yet; this verdict rests on the source and route mapping, not a live fetch. The in-page anchor #other-languages matches the '## Other languages' heading at README.md:244."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "f2b1a6d6-3447-42a3-a150-efd00f757a89",
+      "title": "Release the package with the reference asset",
+      "checks": [
+        {
+          "at": "2026-11-20T11:11:28Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "f2b1a6d6-3447-42a3-a150-efd00f757a89",
+            "title": "Release the package with the reference asset",
+            "criteria": [
+              "A released version on npm has a GitHub release carrying its reference data"
+            ],
+            "scope": {
+              "repo": "xcl-typescript",
+              "files": [],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "Verification output shows xcl-lang@0.1.2 and xcl-lang@0.2.0 are both published on npm, and GitHub releases v0.1.2 (published 2026-11-20T10:08:13Z) and v0.2.0 (published 2026-11-20T10:33:40Z) exist in jumppad-labs/xcl-typescript, each carrying its matching asset xcl-lang-\u003cversion\u003e-reference.json. The reference content was checked by download: each asset parses as JSON with schema 1, language typescript, package xcl-lang, 10 sections and the matching version. The release workflow confirms the mechanism: .github/workflows/release.yml:597-634 creates the GitHub release for the tag after the publish job (needs: publish, reference) and attaches the reference JSON with gh release upload. Caveat: I had no shell and could not re-run gh or npm myself, so the release and npm facts rest on the supplied verification results. The downloaded asset files were not re-inspected by me; they were not part of the files I could read, and the status file only shows README.md modified in xcl-typescript, which is not needed for this criterion."
+            }
+          ],
+          "decision": "accept",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [],
+      "attempts": 1,
+      "state": "accepted"
+    },
+    {
+      "item": "37eee2bc-8691-48a2-88e5-a6c308811b1a",
+      "title": "Set the site's first TypeScript pin",
+      "checks": [
+        {
+          "at": "2026-11-20T11:13:19Z",
+          "round": 1,
+          "attempt": 1,
+          "goal": {
+            "item": "37eee2bc-8691-48a2-88e5-a6c308811b1a",
+            "title": "Set the site's first TypeScript pin",
+            "criteria": [
+              "The pin names a release with the reference asset",
+              "xcl.dev shows the reference and guide at that version"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "xcl-typescript-ref.txt"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-typescript-ref.txt in the xcl-website worktree contains `v0.2.0` (diff hunk `@@ -1 +1 @@`, `-v0.1.1` / `+v0.2.0`). The verification run shows `gh release view v0.2.0 -R jumppad-labs/xcl-typescript` lists the asset `xcl-lang-0.2.0-reference.json`, and the downloaded asset parses with version \"0.2.0\". `npm view xcl-lang@0.2.0 version` returns 0.2.0. The pin names a release that carries the reference asset."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "The site is not showing the v0.2.0 reference or guide. `curl https://xcl.dev/reference/typescript/` returns 404 and `curl https://xcl.dev/using-xcl-with-typescript/` returns 503. jumppad-labs/xcl-website `main` (head fe7f340) has no `xcl-typescript-ref.txt`, so the spec branch is neither merged nor deployed. The local strict build (`XCL_REFERENCE_STRICT=1 npm run build`, exit 0, v0.2.0 asset downloaded) shows the pin renders in a build, but that is not the live site. The criterion needs the branch merged and deployed. The staged xcl-website diff also contains many changes beyond xcl-typescript-ref.txt (for example CodeTabs.astro, Nav.astro, index.mdx, language/*.mdx, and new untracked pages and examples). Those belong to other tasks and fall outside this item's scope rule, though that is not a criterion."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-20T11:14:01Z",
+          "round": 1,
+          "attempt": 2,
+          "goal": {
+            "item": "37eee2bc-8691-48a2-88e5-a6c308811b1a",
+            "title": "Set the site's first TypeScript pin",
+            "criteria": [
+              "The pin names a release with the reference asset",
+              "xcl.dev shows the reference and guide at that version"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "xcl-typescript-ref.txt"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-website/xcl-typescript-ref.txt:1 reads `v0.2.0` (diff hunk `-v0.1.1` / `+v0.2.0` in xcl-website.diff). The verification results show `gh release view v0.2.0 -R jumppad-labs/xcl-typescript` succeeded with asset `xcl-lang-0.2.0-reference.json`, which parses with version 0.2.0, and `npm view xcl-lang@0.2.0 version` returns 0.2.0. I did not re-run those commands; this verdict rests on the file content plus the recorded results."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "Live site does not show the pages at that version: `curl https://xcl.dev/reference/typescript/` returns HTTP 404 and `curl https://xcl.dev/using-xcl-with-typescript/` returns HTTP 503 (verification results). jumppad-labs/xcl-website main (fe7f340) has no xcl-typescript-ref.txt, so the spec branch is not merged or deployed. In the worktree the pages exist and the pin is v0.2.0: src/pages/reference/typescript.astro and src/pages/using-xcl-with-typescript.mdx are present, and `XCL_REFERENCE_STRICT=1 npm run build` exits 0 downloading the v0.2.0 asset. But the criterion is about xcl.dev, which needs the change merged and deployed. That is outside this item's one-file scope, so it is not satisfied by this change alone. It is achievable, not impossible."
+            }
+          ],
+          "decision": "retry",
+          "tree_unchanged": true
+        },
+        {
+          "at": "2026-11-20T11:14:32Z",
+          "round": 1,
+          "attempt": 3,
+          "goal": {
+            "item": "37eee2bc-8691-48a2-88e5-a6c308811b1a",
+            "title": "Set the site's first TypeScript pin",
+            "criteria": [
+              "The pin names a release with the reference asset",
+              "xcl.dev shows the reference and guide at that version"
+            ],
+            "scope": {
+              "repo": "xcl-website",
+              "files": [
+                {
+                  "repo": "xcl-website",
+                  "path": "xcl-typescript-ref.txt"
+                }
+              ],
+              "rule": "Change only the files that belong to this item; change nothing that belongs to another task."
+            }
+          },
+          "verdicts": [
+            {
+              "criterion": 1,
+              "verdict": "met",
+              "evidence": "xcl-website xcl-typescript-ref.txt (diff hunk at xcl-website.diff line 423-430) changes the pin from v0.1.1 to v0.2.0; the file holds exactly 'v0.2.0'. Verification shows gh release v0.2.0 exists in jumppad-labs/xcl-typescript with asset xcl-lang-0.2.0-reference.json, which parses with version 0.2.0, and npm xcl-lang@0.2.0 exists. The strict build (XCL_REFERENCE_STRICT=1 npm run build, exit 0, no override) downloaded that same v0.2.0 asset."
+            },
+            {
+              "criterion": 2,
+              "verdict": "not_met",
+              "evidence": "xcl.dev does not show the reference or guide yet: curl https://xcl.dev/reference/typescript/ returns 404 and curl https://xcl.dev/using-xcl-with-typescript/ returns 503. jumppad-labs/xcl-website main (fe7f340) has no xcl-typescript-ref.txt, so the spec branch is not merged or deployed. The pages exist on the branch: src/pages/reference/typescript.astro is in the worktree, and src/pages/using-xcl-with-typescript.mdx is untracked (xcl-website.status line 19). Nothing in the diff changes deployment. Getting this criterion met needs the branch merged and deployed, which is outside this item's file scope, so it is not impossible."
+            }
+          ],
+          "decision": "exhausted",
+          "tree_unchanged": true
+        }
+      ],
+      "decisions": [
+        {
+          "at": "2026-11-20T11:14:39Z",
+          "round": 1,
+          "decision": "skip",
+          "reason": "Deferred to the orchestrator's release: the user authorised the orchestrator (2026-11-20) to release everything once the spec finishes. After the epic merge it pushes the xcl-website branch, with xcl-typescript-ref.txt at v0.2.0, merges it so the site deploys, checks /reference/typescript/ and /using-xcl-with-typescript/ on xcl.dev, and then ticks this task."
+        }
+      ],
+      "attempts": 3,
+      "state": "skipped"
     }
   ]
 }

@@ -23,6 +23,10 @@ type GRPCPlugin struct {
 	// progress
 	logger logger.Logger
 	calls  *callLoggers
+
+	// done is closed when go-plugin's connection to the plugin ends, after
+	// the process exits or is killed, and stops the host callback server
+	done <-chan struct{}
 }
 
 // Ensure GRPCPlugin implements plugin.Plugin interface
@@ -53,20 +57,42 @@ func (p *GRPCPlugin) Client(*plugin.MuxBroker, *rpc.Client) (interface{}, error)
 	return nil, errors.New("this plugin only supports gRPC")
 }
 
-// SetupHostCallbackService configures the host callback service for bidirectional communication
+// SetupHostCallbackService serves the host callback service to the plugin
+// through the broker, until go-plugin's connection to the plugin ends.
+//
+// It accepts on the broker itself rather than calling the broker's
+// AcceptAndServe, which writes a failure to accept to the standard library's
+// default logger, so to the program's standard error. A plugin stopped while
+// it loads closes the broker before the service is accepted, and that
+// failure is reported through the plugin's logger instead. The host never
+// configures TLS for its plugins, so the server takes no TLS credentials.
 func (p *GRPCPlugin) SetupHostCallbackService() {
 	p.callbackServer = NewGRPCHostCallbackServer(p.logger, nil)
 	p.callbackServer.calls = p.calls
 
-	var s *grpc.Server
-	serverFunc := func(opts []grpc.ServerOption) *grpc.Server {
-		s = grpc.NewServer(opts...)
-		proto.RegisterHostCallbackServiceServer(s, p.callbackServer)
-
-		return s
+	listener, err := p.broker.Accept(HostCallbackServiceID)
+	if err != nil {
+		if p.logger != nil {
+			p.logger.Debug("host callback service not served", "error", err.Error())
+		}
+		return
 	}
 
-	go p.broker.AcceptAndServe(HostCallbackServiceID, serverFunc)
+	server := grpc.NewServer()
+	proto.RegisterHostCallbackServiceServer(server, p.callbackServer)
+
+	if p.done != nil {
+		done := p.done
+		go func() {
+			<-done
+			server.Stop()
+		}()
+	}
+
+	go func() {
+		// Serve returns once the server is stopped, closing the listener
+		_ = server.Serve(listener)
+	}()
 }
 
 // Server is required by plugin.Plugin interface but not used for gRPC
@@ -77,6 +103,7 @@ func (p *GRPCPlugin) Server(*plugin.MuxBroker) (interface{}, error) {
 // GRPCClient is called by go-plugin to create the gRPC client
 func (p *GRPCPlugin) GRPCClient(ctx context.Context, broker *plugin.GRPCBroker, c *grpc.ClientConn) (interface{}, error) {
 	p.broker = broker
+	p.done = ctx.Done()
 	p.SetupHostCallbackService()
 
 	return proto.NewPluginServiceClient(c), nil
