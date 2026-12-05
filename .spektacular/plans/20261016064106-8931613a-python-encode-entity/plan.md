@@ -502,7 +502,7 @@ Adds the same `encode` stage to the Python parity runner. Looked-up texts come f
 - [x] The parity suite passes for every fixture with the `encode` section present on both sides, so the Python text equals Go's byte for byte for every entity and combination.
 - [x] The new fixture's types match their `types.json`, and its hand-built instances encode to Go's text for the same addresses.
 
-#### - [ ] Task: Release xcl with the encode call
+#### - [x] Task: Release xcl with the encode call
 **Id:** bfa93d2c-8301-46d9-a68e-6f5bf7314f25
 **Repo:** xcl
 **Depends on:**
@@ -515,9 +515,9 @@ Merges the xcl pull request with its release-size label once the xcl-python pull
 *Technical detail:* [context.md#task-release-xcl-with-the-encode-call](./context.md#task-release-xcl-with-the-encode-call)
 
 **Acceptance criteria**:
-- [ ] An xcl release tag exists that carries the `EncodeEntity` call and the saved-record choices.
+- [x] An xcl release tag exists that carries the `EncodeEntity` call and the saved-record choices.
 
-#### - [ ] Task: Pin xcl-python to the released engine
+#### - [x] Task: Pin xcl-python to the released engine
 **Id:** 8c06dbe7-b8c4-48f5-90e7-99ed20303661
 **Repo:** xcl-python
 **Depends on:**
@@ -531,7 +531,7 @@ Points xcl-python's engine pin at the released xcl tag in place of the developme
 *Technical detail:* [context.md#task-pin-xcl-python-to-the-released-engine](./context.md#task-pin-xcl-python-to-the-released-engine)
 
 **Acceptance criteria**:
-- [ ] The engine pin names the released xcl tag, and the generated messages match that tag.
+- [x] The engine pin names the released xcl tag, and the generated messages match that tag.
 
 ### Milestone 4: xcl.dev documents encoding from Python
 
@@ -770,3 +770,33 @@ The editor-theme and renderer notes keep saying Python offers `highlight=True` o
 - `xcl-website: src/pages/events.mdx`
 
 **Discoveries**: The site's only automated checks are `npm run build` and `npx astro check`. Both pass: 0 errors, 0 warnings, and 1 hint that was already there. The worktree needed `npm ci` because `node_modules` is not tracked.
+
+### 2026-11-20 — Release and pin confirmed (Tasks: Release xcl with the encode call; Pin xcl-python to the released engine)
+
+**What was done**: Both tasks were completed outside this workflow, after its run stopped at `update_changelog`, and are ticked now on the evidence:
+- Release: the encode work (xcl PR #36, `7581c60`) is first carried by xcl tag `v0.11.0`.
+- Pin: xcl-python's `xcl-ref.txt` moved to `v0.11.0` ("Update ref to 0.11.0", `a39537f`) and has since followed later engines (now `v0.13.1`). `encode_entity` is in xcl-python's public API (`xcl/aio.py`).
+
+**Deviations**: None. The workflow record was left at `update_changelog` because the run never resumed after the release.
+
+**Files changed**: None.
+
+**Discoveries**: None.
+
+### 2026-11-20 — Wrap-up: test plan, feature changelog and spec reconciliation (no task)
+
+**What was done**: The run was resumed at `update_changelog` and carried through `test_plan`, `update_feature_changelog` and `reconcile_spec` against the main lines as they stand today. No code was changed in any repo.
+- `update_changelog`: the "Release and pin confirmed" entry above already covers the last two tasks, so nothing was added for them.
+- `test_plan`: the test plan written on 2026-10-16 was kept and refreshed, not rewritten. Its reviews are now post-merge checks of `main`, and they reflect the later changes listed under Discoveries.
+- `update_feature_changelog`: the project record and the xcl, xcl-python and xcl-website records already existed and were accurate, including the `v0.11.0` release and pin. Each gained a short "Since this shipped" section naming the later changes.
+- `reconcile_spec`: 28 of the spec's 30 boxes are ticked. Two docs boxes are left open: the Requirement "Parity record, docs and design updated" and the Acceptance Criterion "Parity record and docs".
+
+**Deviations**: The two docs boxes stay unchecked. Both ask for "xcl.dev's Python guide and API reference" to show the call, its four choices and highlight. This plan put the API reference out of scope by the user's decision, because no such page existed, and none was created. xcl.dev now has a Python reference page (`src/pages/reference/python.astro`), generated from xcl-python's docstrings by the later spec `20261110084343-9ebf34a1-python-sdk-reference`. It documents `encode_entity` and its four choices, but no highlight, since that keyword was removed by then. Everything else in those two boxes was delivered: PARITY.md, the README, the configuration-text guide's Python tabs and `design:libxcl.md`.
+
+**Files changed**: None.
+
+**Discoveries**: Four later specs changed parts of what this spec shipped in xcl `v0.11.0`. The highlight and refused-during-an-operation boxes are ticked because they shipped, and they are superseded on `main` today:
+- **Highlight removed:** `20261023074926-eaa51527-printing-and-highlighting-core` and `20261023075136-42c51a7d-printing-tokens-over-the-engine` (xcl; `highlight` field reserved, the engine no longer colours), and `20261023075302-bad71237-printing-and-highlighting-python` (xcl-python; `highlight=` removed in favour of `print_entity`, `entity_tokens` and `formatter=`).
+- **Saved-record call allowed during an operation:** `20261023074627-cc23fc08-encode-saved-entity-during-operation` allows `EncodeSavedEntity` while an operation runs. `EncodeEntity` is still refused.
+
+xcl-python's pin is `v0.13.1` today. The `spec:` stamp this run left in `design:libxcl.md`'s frontmatter now names `20261023075136-42c51a7d-printing-tokens-over-the-engine`.

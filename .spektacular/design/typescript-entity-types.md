@@ -5,6 +5,7 @@ closed_date: "2026-11-10"
 spec: 20261031080136-264e0eab-typescript-core-sdk
 specs:
     - 20261031080136-264e0eab-typescript-core-sdk
+    - 20261116075333-82ea8cf0-typescript-object-and-entity-fields
 ---
 
 # TypeScript SDK: defining entity types
@@ -104,6 +105,8 @@ Every option below defines the same types:
   - an optional nested `health` block;
   - a list of `volume` blocks;
   - named `listener` blocks;
+  - a `default_endpoint` object value;
+  - a `database` reference to another block;
   - the block's metadata.
 - `database "postgres"`, a type with a subtype.
 - `slugify`, a function callable from configuration.
@@ -126,6 +129,9 @@ app "web" {
   listener "http" {
     port = 8080
   }
+
+  default_endpoint = { port = 80, tls = true }
+  database         = database.postgres.main
 }
 
 database "postgres" "main" {
@@ -177,6 +183,14 @@ export class Listener {
   port!: number;
 }
 
+export class Endpoint {
+  @Attribute(Int)
+  port!: number;
+
+  @Attribute(Boolean)
+  tls = false;
+}
+
 @Entity("app")
 export class App {
   @Meta()
@@ -205,6 +219,12 @@ export class App {
 
   @NamedBlocks(() => Listener)
   listener: Record<string, Listener> = {};
+
+  @Attribute(() => Endpoint, { optional: true })
+  defaultEndpoint?: Endpoint;
+
+  @Attribute(() => Postgres, { optional: true })
+  database?: Postgres;
 }
 
 @Entity("database", "postgres")
@@ -235,12 +255,16 @@ export class Postgres {
 | `@Block(() => T)` | A nested block |
 | `@Blocks(() => T)` | A list of blocks, in order |
 | `@NamedBlocks(() => T)` | Named blocks, keyed by their label |
+| `@Attribute(() => T)` | An object value, `{ port = 80 }`, checked against `T`'s fields |
+| `@Attribute([() => T])`, `@Attribute({ map: () => T })` | A list or a map of object values |
+| `@Attribute(() => T)` where `T` has a `@Label()` or `@Meta()` field | An entity value, set from a reference to a block (`database = database.postgres.main`): it receives the block's attributes, labels and metadata; alone, in a list or in a map |
 | `@Label()` | Receives the block's label; a type with a subtype takes two |
 | `@Meta()` | Receives the block's metadata: its address, name, type and so on |
 
 - **Types come from JavaScript's own constructors** (`String`, `Number`, `Boolean`), the convention Mongoose and Typegoose use, with `Int` from xcl for integers.
 - **Defaults come from initializers.** xcl reads them by constructing the class once at registration, so an entity class takes no constructor arguments. This matches Python, where a dataclass field's default makes it optional.
 - **Block types are passed as functions** (`() => Health`), as TypeORM does for relations, so a class can refer to one declared further down the file.
+- **Class-valued attribute types are passed as functions too** (`() => Endpoint`), for the same reason. An object value's class follows the entity-class rules: no constructor arguments, defaults from initializers, the same field decorators. A class with a `@Label()` or `@Meta()` field is sent as an entity value and any other as a plain object, the same rule Python applies to a `block=False` dataclass. A reference takes no default other than an empty list or map, and an object value cannot be sensitive.
 - **Field names are camelCase.** `connectionString` is written `connection_string` in configuration, converted by one rule in both directions.
 - **A type with no labels is a singleton.** A type with neither a `@Label()` field nor a `@Meta()` field cannot read a label, so its block is written without one and it is found by its type alone, as in Go and Python.
 
@@ -267,6 +291,8 @@ console.log(web.image);            // "nginx:1.27-alpine"
 console.log(web.replicas);         // 2
 console.log(web.meta.id);          // "app.web"
 console.log(`${web.password}`);    // "(sensitive)"
+console.log(web.defaultEndpoint?.port); // 80
+console.log(web.database?.meta.id);     // "database.postgres.main"
 ```
 
 `find`, `findByType`, `findOne` and `all` take the class and return instances of it. An entity whose type has no registered class, such as one from a Go plugin, comes back as a generic `Entity` with its metadata and attributes.
@@ -425,3 +451,4 @@ It describes xcl's concepts in a general validation library's terms: named block
 2. **Both decorator forms.** The first release supports standard and legacy decorators, so NestJS-style projects work unchanged.
 3. **Decorator names.** `@Attribute`, `@Block`, `@Blocks`, `@NamedBlocks` and `@Func`.
 4. **Sensitive values.** A sensitive field is typed `Sensitive<string>`, whose text form is `(sensitive)` and whose `reveal()` returns the value, as in Python.
+5. **Object values and references** (2026-11-16, spec 20261116075333-82ea8cf0-typescript-object-and-entity-fields). A field's type may be a class, passed as a function: `@Attribute(() => T)`, `[() => T]` or `{ map: () => T }`, and `@Computed` takes the same forms. A class declaring a `@Label()` or `@Meta()` field is an entity value, as a reference to a block gives it, and any other class a plain object. Python applies the same rule to `block=False` dataclasses. No new decorator is added: one form covers a single value, a list and a map, and references need no separate concept. As in Go, a reference is checked by its shape, not its block type, when the configuration is applied.

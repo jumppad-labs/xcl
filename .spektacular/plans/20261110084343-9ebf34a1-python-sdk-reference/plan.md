@@ -297,7 +297,7 @@ Installs the release bot GitHub App on `xcl-website` and adds its secrets, so th
 *Technical detail:* [context.md#task-give-the-website-the-release-bots-access](./context.md#task-give-the-website-the-release-bots-access)
 
 **Acceptance criteria**:
-- [ ] The release bot App is installed on `xcl-website` with contents write
+- [x] The release bot App is installed on `xcl-website` with contents write
 - [x] `RELEASE_APP_ID` and `RELEASE_APP_PRIVATE_KEY` are set on `xcl-website`
 
 ### Milestone 3: A guide takes a Python developer from nothing to a working program
@@ -368,7 +368,7 @@ Adds the guide and reference to the xcl README's documentation list and its Pyth
 - [x] The xcl README links to the reference and the guide
 - [x] Each link opens the right page
 
-#### - [ ] Task: Release the package with the reference asset
+#### - [x] Task: Release the package with the reference asset
 **Id:** 11c7bfbb-0d6c-44d0-b617-2826581d9c56
 **Repo:** xcl-python
 **Depends on:**
@@ -383,9 +383,9 @@ Merges the `xcl-python` work with a `patch` label so a release publishes the com
 *Technical detail:* [context.md#task-release-the-package-with-the-reference-asset](./context.md#task-release-the-package-with-the-reference-asset)
 
 **Acceptance criteria**:
-- [ ] A released version on PyPI has a GitHub release carrying its reference data
+- [x] A released version on PyPI has a GitHub release carrying its reference data
 
-#### - [ ] Task: Set the site's first pin
+#### - [x] Task: Set the site's first pin
 **Id:** 952c0be3-d1b9-48d0-82a8-8b99b7bb0339
 **Repo:** xcl-website
 **Depends on:**
@@ -399,8 +399,8 @@ Writes the released tag into the pin on the website's branch, then merges so the
 *Technical detail:* [context.md#task-set-the-sites-first-pin](./context.md#task-set-the-sites-first-pin)
 
 **Acceptance criteria**:
-- [ ] The pin names the release with the reference asset
-- [ ] xcl.dev shows the reference and guide at that version
+- [x] The pin names the release with the reference asset
+- [x] xcl.dev shows the reference and guide at that version
 
 ## Open Questions
 
@@ -616,5 +616,27 @@ No implementation-time-only uncertainties remain. Whether the Docker plugin rele
 
 **Files changed**:
 - none
+
+**Discoveries**: None.
+
+### 2026-11-15 — Task: Release the package with the reference asset
+
+**What was done**: The `xcl-python` work merged (#27, with #28 fixing the parity flake that failed the first release run), and the release published `xcl-lang` v0.15.0 to PyPI on 2026-11-14. Its GitHub release carries `xcl-lang-0.15.0-reference.json`, and the `dispatch-website` job sent `xcl-python-release` to the website.
+
+**Deviations**: Released as v0.15.0, a `minor` release, where the plan named a `patch` label. The first release run failed on the `win_arm64` wheel's parity check (a zero-duration flake, fixed in #28) and was re-run after the fix.
+
+**Files changed**:
+- none
+
+**Discoveries**: A zero duration is left off a pretty log line, so any comparison of separately timed pretty logs must drop durations rather than mask them (`xcl-python` knowledge, `gotchas/zero-duration-parity-flake.md`).
+
+### 2026-11-15 — Task: Set the site's first pin
+
+**What was done**: `xcl-website:xcl-python-ref.txt` names `v0.15.0` and the site deployed: https://xcl.dev/reference/python/ shows the 0.15.0 reference and https://xcl.dev/using-xcl-with-python/ the guide, linking into it.
+
+**Deviations**: The pin was not written by hand. The website's work was pushed to `main` ahead of the release, so the Reference check failed until the release existed; the release's dispatch then ran `reference-bump.yml`, which wrote `v0.15.0`, built the site and pushed as `xcl-release-bot[bot]` ("Use xcl-python v0.15.0 for the reference"), and `deploy.yml` deployed it. That push also shows the release bot App is installed on `xcl-website` with contents write, the criterion left open on "Give the website the release bot's access", now ticked.
+
+**Files changed**:
+- `xcl-website: xcl-python-ref.txt` (by the release bot)
 
 **Discoveries**: None.

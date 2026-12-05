@@ -136,6 +136,12 @@ func (a *hclogAdapter) SetLevel(level hclog.Level) {
 	a.level = level
 }
 
+// GetLevel returns the lowest level that is passed on. go-plugin reads it to
+// skip parsing the plugin's stderr lines when the level is Off.
+func (a *hclogAdapter) GetLevel() hclog.Level {
+	return a.level
+}
+
 // StandardLogger returns a standard library logger that writes each line to
 // this logger at Info, which is passed on at Debug
 func (a *hclogAdapter) StandardLogger(opts *hclog.StandardLoggerOptions) *log.Logger {

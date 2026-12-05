@@ -1,0 +1,1 @@
+- FINISHED. Workflow committed the worktree branches (xcl 8fad44a, xcl-python 7c2c39b, xcl-typescript 1792179). Release plan stored as plan document release-plan. Not merged/pushed (orchestrator's job).

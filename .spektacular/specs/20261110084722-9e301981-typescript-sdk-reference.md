@@ -31,37 +31,37 @@ Once xcl's TypeScript package exists, its developers will need the same help Pyt
 -->
 ## Requirements
 
-- [ ] **A complete TypeScript reference**
+- [x] **A complete TypeScript reference**
   Readers can look up every public name the TypeScript package exports, with its signature, description, parameters, return value and the errors it documents, and every public member of each public class: its constructor, methods and properties, including inherited ones.
 - [ ] **Published on the documentation site**
   The TypeScript reference is published on the documentation site, inside the site's own layout, navigation and footer.
-- [ ] **Reference stays in step with the package**
+- [x] **Reference stays in step with the package**
   When the package's documentation changes, the reference reflects it for that version with no separate edit.
-- [ ] **The reference names its version**
+- [x] **The reference names its version**
   The reference shows which version of the package it describes.
 - [ ] **The reference follows releases**
   A new release of the TypeScript package reaches the published reference without anyone editing the site by hand.
-- [ ] **Undocumented names are caught**
+- [x] **Undocumented names are caught**
   A public name or member with no doc comment fails the package's checks before it is released.
-- [ ] **A guide for TypeScript developers**
+- [x] **A guide for TypeScript developers**
   A guide walks a TypeScript developer from an empty program to a working one: installing from npm, creating a configuration, defining and registering entity types and functions, using Go plugins, applying and destroying configuration, keeping state, finding entities, handling errors, cancelling an operation, and turning on printing and logging.
-- [ ] **Guide links rather than repeats**
+- [x] **Guide links rather than repeats**
   The guide links to the site's topic pages for detail, and each API name it introduces links to that name in the reference.
 - [ ] **Current behaviour only**
   Every behaviour the guide describes matches the latest released package when the guide is published; anything planned but not built is marked as not yet supported.
 - [ ] **Reachable from the site**
   Readers can reach the reference and the guide from the site's main navigation and from the home page, and the package's README and the xcl README link to both.
-- [ ] **Positioning and terminology**
+- [x] **Positioning and terminology**
   The guide describes XCL as its own language, calls blocks entities and not resources (except inside code identifiers), and avoids calling it a superset of HCL, using the word "interpolation" or comparing it to Terraform.
-- [ ] **TypeScript in every multi-language example**
+- [x] **TypeScript in every multi-language example**
   Every example on the site that offers a choice of Go or Python also offers TypeScript. Where the behaviour has no TypeScript equivalent, the tab says so.
-- [ ] **One language choice across the site**
+- [x] **One language choice across the site**
   Choosing TypeScript shows TypeScript in every example on the page and is remembered on later pages, as choosing Go or Python is.
-- [ ] **Go stays the default**
+- [x] **Go stays the default**
   A reader who has made no choice sees Go, and a reader who already chose Python still sees Python, and neither sees another language's code before the expected one appears.
-- [ ] **TypeScript examples are correct**
+- [x] **TypeScript examples are correct**
   Every TypeScript example on the site compiles against the latest released package when it is published, and one that stops compiling is reported by the site's checks.
-- [ ] **The site names TypeScript**
+- [x] **The site names TypeScript**
   The home page shows how to install the TypeScript package, and places that say xcl is available from Go and Python also name TypeScript.
 
 <!--
@@ -96,39 +96,39 @@ Once xcl's TypeScript package exists, its developers will need the same help Pyt
 -->
 ## Acceptance Criteria
 
-- [ ] **Every export documented**
+- [x] **Every export documented**
   For every name the package's entry point exports, the built site has an entry at `/reference/typescript` showing its signature, its description and, where documented, its parameters, return value and errors, and for each public class an entry for its constructor and every public method and property, including inherited ones.
-- [ ] **Inside the site**
+- [x] **Inside the site**
   Every reference page on the built site shows the site's layout, navigation and footer.
 - [ ] **A doc comment change appears**
   Given a package version with changed doc comment text, building the site against that version changes that entry's text, with no edit to the site's content.
-- [ ] **Version shown**
+- [x] **Version shown**
   The reference shows a version equal to the package version it was generated from.
 - [ ] **A release reaches the site**
   After a new xcl-typescript release, the published reference shows that release's version, with no commit made by hand to the site. A release that breaks an example still updates the reference; the broken example is reported separately.
-- [ ] **Missing doc comment fails**
+- [x] **Missing doc comment fails**
   Removing the doc comment from one public method makes the package's checks fail, naming that method; with it restored they pass.
-- [ ] **Doc comment check passes**
+- [x] **Doc comment check passes**
   The package's doc comment check passes on the released package with no exclusions for public names or members.
 - [ ] **Guide is complete**
   Following the guide from top to bottom with only the code it shows, including its install step from npm, produces a TypeScript program that creates a configuration, defines and registers an entity type and a function, uses a Go plugin, applies configuration, keeps state between runs, finds an entity by address and by type, handles a configuration error, cancels an operation, turns on logging, prints an entity and destroys the applied configuration.
-- [ ] **Guide links out**
+- [x] **Guide links out**
   The guide links to the registries, plugins, state and events pages, and each API name it introduces links to an entry that exists in the reference.
 - [ ] **Matches the current release**
   Each code and configuration example in the guide, tried against the latest released package at publication, behaves as the guide says, and each feature it marks as not yet supported is unsupported in that release.
 - [ ] **Reachable**
   On the built site, the reference and the guide appear in the main navigation and are linked from the home page, the xcl-typescript README and the xcl README each link to both, and every one of those links opens the right page.
-- [ ] **Terminology**
+- [x] **Terminology**
   The guide does not contain the words "superset", "interpolation" or "Terraform", it describes XCL as its own language, and it calls blocks entities, using "resource" only inside code identifiers.
-- [ ] **A TypeScript tab everywhere**
+- [x] **A TypeScript tab everywhere**
   On the built site, every code box offering Go and Python has a TypeScript tab, on every page, holding TypeScript code or a statement that the behaviour has no TypeScript equivalent.
-- [ ] **The choice carries**
+- [x] **The choice carries**
   Choosing TypeScript in one box switches every box on the page to TypeScript, and after moving to another page and reloading, boxes still show TypeScript.
-- [ ] **Existing readers unaffected**
+- [x] **Existing readers unaffected**
   With no stored choice the page first shows Go, and with Python as the stored choice it first shows Python, and the reader never sees another language's code first.
-- [ ] **Examples compile**
+- [x] **Examples compile**
   Every TypeScript tab's code, wrapped into a program where it is a fragment, type-checks in a strict TypeScript project against the latest released package, and a tab that stops compiling fails the site's checks.
-- [ ] **The site names TypeScript**
+- [x] **The site names TypeScript**
   The home page's install section includes the npm install command for `xcl-lang`, and every page that lists the languages xcl is available from also names TypeScript.
 
 <!--
